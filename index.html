@@ -392,6 +392,9 @@ const RASTRO_TOOLS = [
   {id:'rastro-catastro', name:'RASTRO · CATASTRO', tag:'Catastro', icon:'🏠', color:'#78716c',
     desc:'Consulta y organiza información catastral pública no protegida: búsqueda por referencia catastral, dirección, coordenadas WGS84 o parcela rústica en los servicios de la Dirección General del Catastro. Ficha organizada (localización, uso, superficies, antigüedad), enlace a la cartografía oficial y exportación JSON/PDF.',
     url:'https://s3gad3.github.io/rastro-catastro/', repo:'https://github.com/S3GAD3/rastro-catastro'},
+  {id:'rastro-carrier', name:'RASTRO · CARRIER', tag:'Vehículos y Transporte', icon:'🚛', color:'#166534',
+    desc:'Ordena consultas OSINT abiertas sobre vehículos de transporte por carretera, sus autorizaciones y las empresas o personas vinculadas. Normaliza la matrícula, copia y abre el Registro de Empresas y Actividades de Transporte (REAT), extrae heurísticamente titular/NIF/autorización de una ficha pegada, mantiene cuaderno de hallazgos y exporta informe TXT/HTML y copia JSON.',
+    url:'https://s3gad3.github.io/rastro-carrier/', repo:'https://github.com/S3GAD3/rastro-carrier'},
   {id:'rastro-ads', name:'RASTRO · ADS', tag:'Extensión · Monetización y Ads', icon:'💰', color:'#a66b00', isExtension:true,
     desc:'Extensión de navegador que documenta indicios de monetización, analítica y publicidad en una web: pub-IDs, Google Analytics/GTM, píxeles de Meta/TikTok e identificadores UET. Exporta informe con verificación SHA-256.',
     repo:'https://github.com/S3GAD3/rastro-ads'},
@@ -458,6 +461,8 @@ function detectType(raw){
   if(/^https?:\/\//i.test(v)) return 'url';
   const digits = v.replace(/[^\d]/g,'');
   if(/^[+]?[\d\s\-().]{6,}$/.test(v) && digits.length>=7 && digits.length<=15) return 'phone';
+  if(/^\d{4}[-\s]?[A-Za-z]{3}$/.test(v)) return 'plate';
+  if(/^[A-Za-z]{1,2}[-\s]?\d{4}[-\s]?[A-Za-z]{1,2}$/.test(v)) return 'plate';
   if(/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(v) && !v.includes(' ') && !v.includes('@')) return 'domain';
   if(!/\s/.test(v) && /^[a-zA-Z0-9._-]{2,}$/.test(v)) return 'username';
   return 'texto';
@@ -524,6 +529,12 @@ function buildSuggestions(type, value){
       ext('Shodan', `https://www.shodan.io/host/${q}`, 'Servicios, puertos y banners expuestos por la IP.', '#287a4b'),
       ext('IPinfo', `https://ipinfo.io/${q}`, 'Geolocalización, ASN y proveedor de la IP.', '#125a9c'),
       ext('Censys', `https://search.censys.io/hosts/${q}`, 'Huella de infraestructura asociada a la IP.', '#0e7490'),
+    ];
+    case 'plate': return [
+      ownTool('rastro-carrier','Organiza la consulta: copia y abre el REAT, extrae titular/NIF/autorización y documenta el expediente del vehículo.'),
+      extCopy('REAT (Registro de Transporte)', 'https://apps.fomento.gob.es/crgt/servlet/ServletController?modulo=datosconsulta&accion=inicio&lang=es&estilo=default', 'Copia la matrícula y pégala en la consulta oficial del Ministerio de Transportes.', '#166534'),
+      extCopy('DGT - Datos de vehículos', 'https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/consulta-los-datos-de-tus-vehiculos/', 'Servicio oficial de la DGT para consultar los datos de un vehículo del que seas titular.', '#125a9c'),
+      ext('Google (dork)', `https://www.google.com/search?q=${enc(DK_MODS.plate(v))}`, 'Busca la matrícula en anuncios de compraventa, foros y documentos indexados.', '#5d6b78'),
     ];
     case 'url': return [
       ownTool('rastro-web','Análisis de URL: capturas, tecnologías, IPs y recursos cargados.'),
@@ -1346,6 +1357,27 @@ const SECTIONS = [
     ]},
   ]
 },
+{
+  id:'s18',num:'18',title:'Vehículos y Transporte',color:'#166534',
+  subs:[
+    {label:'⭐ RASTRO (propia)',links:[
+      {name:'RASTRO · CARRIER',url:'https://s3gad3.github.io/rastro-carrier/',desc:'Ordena consultas sobre un vehículo de transporte: normaliza la matrícula, abre el REAT, extrae titular/NIF/autorización de una ficha pegada y documenta el expediente con cuaderno e informe exportable.',tags:['rastro','vehículos','transporte','matrícula']},
+    ]},
+    {label:'Registro y Consulta Oficial',links:[
+      {name:'REAT — Registro de Empresas y Actividades de Transporte',url:'https://apps.fomento.gob.es/crgt/servlet/ServletController?modulo=datosconsulta&accion=inicio&lang=es&estilo=default',desc:'Consulta oficial del Ministerio de Transportes: titular, autorización y actividad de transportistas por matrícula o NIF.',tags:['oficial','REAT','autorización']},
+      {name:'Transportes.gob.es — Aplicaciones y consultas',url:'https://www.transportes.gob.es/transporte-terrestre/aplicaciones-y-consultas',desc:'Portal del Ministerio con el resto de aplicaciones y consultas oficiales de transporte terrestre.',tags:['oficial','ministerio','transporte terrestre']},
+      {name:'DGT — Consulta los datos de tus vehículos',url:'https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/consulta-los-datos-de-tus-vehiculos/',desc:'Servicio oficial de la DGT para consultar los datos de un vehículo del que se es titular.',tags:['oficial','DGT','vehículo']},
+    ]},
+    {label:'🔍 Dorks',isDorks:true,dorks:[
+      {label:'Matrícula en anuncios de compraventa',q:'{matricula|plate} (site:coches.net OR site:wallapop.com OR site:milanuncios.com OR site:autocasion.com)'},
+      {label:'Matrícula en foros y redes sociales',q:'{matricula|plate} (site:forocoches.com OR site:x.com OR site:twitter.com OR site:facebook.com OR site:instagram.com)'},
+      {label:'Matrícula o vehículo en documentos públicos',q:'{matricula|plate} (filetype:pdf OR filetype:docx) ("sanción" OR "acta" OR "expediente" OR "denuncia" OR "requerimiento")'},
+      {label:'Matrícula en noticias de sucesos',q:'{matricula|plate} ("accidente" OR "atropello" OR "a la fuga" OR "detenido" OR "investigación") site:es'},
+      {label:'Empresa de transporte por nombre',q:'{empresa|q} ("transporte" OR "transportes" OR "logística" OR "mercancías" OR "transitario") (site:einforma.com OR site:axesor.es OR site:empresite.eleconomista.es)'},
+      {label:'Transportista o flota en LinkedIn',q:'site:linkedin.com/in/ ("transportista" OR "transporte por carretera" OR "autónomo transporte" OR "conductor profesional")[ {empresa|q}]'},
+    ]},
+  ]
+},
 ];
 
 // ═══════════════════════════════════════
@@ -1448,7 +1480,8 @@ const DORK_FIELDS = {
   lugar:{l:'Lugar o dirección',ph:'Plaza de Cibeles, Madrid'},
   evento:{l:'Evento',ph:'nombre del evento'},
   fecha:{l:'Año / fecha',ph:'2024'},
-  refcat:{l:'Referencia catastral',ph:'0000000XX0000X0000XX'}
+  refcat:{l:'Referencia catastral',ph:'0000000XX0000X0000XX'},
+  matricula:{l:'Matrícula',ph:'1234 BCD'}
 };
 const DORK_VALS = {};
 const dkClean = v => String(v||'').replace(/["“”„«»]/g,'').replace(/\s+/g,' ').trim();
@@ -1505,6 +1538,13 @@ const DK_MODS = {
   iban(v){
     const c=v.replace(/\s+/g,'').toUpperCase();
     return dkGroup([c, c.replace(/(.{4})/g,'$1 ').trim()]);
+  },
+  plate(v){
+    const c = v.toUpperCase().replace(/[-\s]+/g,'');
+    const m = c.match(/^([A-Z]{0,2})(\d{4})([A-Z]{1,3})$/);
+    if(!m) return dkQ(c);
+    const [,p1,d,p2]=m;
+    return dkGroup([c, (p1?p1+' ':'')+d+' '+p2, (p1?p1+'-':'')+d+'-'+p2]);
   }
 };
 const dkEsc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
