@@ -356,9 +356,6 @@ footer a:hover{text-decoration:underline;}
 // RASTRO TOOLKIT DATA
 // ═══════════════════════════════════════════════════════════
 const RASTRO_TOOLS = [
-  {id:'rastro-user', name:'RASTRO · USER', tag:'Username & Email', icon:'👤', color:'#125a9c',
-    desc:'Pivote OSINT por nombre de usuario o email: redes globales, plataformas españolas, gestión de caso, grafo de relaciones y exportación de informes.',
-    url:'https://s3gad3.github.io/rastro-user/', repo:'https://github.com/S3GAD3/rastro-user'},
   {id:'rastro-phone', name:'RASTRO · PHONE', tag:'Teléfono', icon:'📱', color:'#0e7490',
     desc:'Investigación de números de teléfono: normalización internacional, meta-búsqueda en 9 motores, verificación IMEI, WhatsApp/Telegram y cuaderno de evidencias.',
     url:'https://s3gad3.github.io/rastro-phone/', repo:'https://github.com/S3GAD3/rastro-phone'},
@@ -368,9 +365,6 @@ const RASTRO_TOOLS = [
   {id:'rastro-gh', name:'RASTRO · GH', tag:'GitHub', icon:'🐙', color:'#3949ab',
     desc:'Arqueología de identidad en GitHub: perfil, eventos, commits y forks para localizar direcciones de correo asociadas a una cuenta.',
     url:'https://s3gad3.github.io/rastro-gh/', repo:'https://github.com/S3GAD3/rastro-gh'},
-  {id:'rastro-socmint', name:'RASTRO · SOCMINT', tag:'SOCMINT', icon:'📡', color:'#6b46c1',
-    desc:'Organiza y documenta investigaciones SOCMINT: matriz de descubrimiento multiplataforma, extractor técnico de identificadores, decodificador de IDs temporales, comparador de perfiles, grafo de relaciones e informe exportable.',
-    url:'https://s3gad3.github.io/rastro-socmint/', repo:'https://github.com/S3GAD3/rastro-socmint'},
   {id:'rastro-header', name:'RASTRO · HEADER', tag:'Cabeceras de Correo', icon:'✉️', color:'#be185d',
     desc:'Análisis forense de cabeceras de correo: validación SPF/DKIM/DMARC, reconstrucción de la ruta SMTP, detección de anomalías e indicadores de suplantación, y grafo interactivo de infraestructura.',
     url:'https://s3gad3.github.io/rastro-header/', repo:'https://github.com/S3GAD3/rastro-header'},
@@ -395,6 +389,9 @@ const RASTRO_TOOLS = [
   {id:'rastro-carrier', name:'RASTRO · CARRIER', tag:'Vehículos y Transporte', icon:'🚛', color:'#166534',
     desc:'Ordena consultas OSINT abiertas sobre vehículos de transporte por carretera, sus autorizaciones y las empresas o personas vinculadas. Normaliza la matrícula, copia y abre el Registro de Empresas y Actividades de Transporte (REAT), extrae heurísticamente titular/NIF/autorización de una ficha pegada, mantiene cuaderno de hallazgos y exporta informe TXT/HTML y copia JSON.',
     url:'https://s3gad3.github.io/rastro-carrier/', repo:'https://github.com/S3GAD3/rastro-carrier'},
+  {id:'rastro-huella', name:'RASTRO · HUELLA', tag:'Extensión · Username & Email', icon:'👣', color:'#125a9c', isExtension:true,
+    desc:'Extensión que comprueba un nombre de usuario (78 adaptadores: GitHub, Instagram, X, Reddit, foros españoles…) o un email (17 adaptadores sin notificar al titular) desde el propio navegador, sin servidor ni API keys. Verifica cada positivo contra un alias inexistente, pivota sobre usuarios/emails/enlaces hallados, correla nombres, ubicaciones, fechas y avatares (hash perceptual) y exporta informe TXT/HTML/JSON/CSV con registro de peticiones y SHA-256.',
+    repo:'https://github.com/S3GAD3/rastro-huella-extension'},
   {id:'rastro-ads', name:'RASTRO · ADS', tag:'Extensión · Monetización y Ads', icon:'💰', color:'#a66b00', isExtension:true,
     desc:'Extensión de navegador que documenta indicios de monetización, analítica y publicidad en una web: pub-IDs, Google Analytics/GTM, píxeles de Meta/TikTok e identificadores UET. Exporta informe con verificación SHA-256.',
     repo:'https://github.com/S3GAD3/rastro-ads'},
@@ -484,7 +481,7 @@ function buildSuggestions(type, value){
   const qq = enc('"'+v+'"');
   switch(type){
     case 'email': return [
-      ownTool('rastro-user','Pivote completo del correo: redes, filtraciones y gestión de caso.'),
+      ownTool('rastro-huella','Comprueba el correo en 17 servicios sin notificar al titular, pivota y genera informe con SHA-256.'),
       ownTool('rastro-header','Si tienes la cabecera completa del correo: valida SPF/DKIM/DMARC y reconstruye la ruta SMTP.'),
       ext('HaveIBeenPwned', `https://haveibeenpwned.com/account/${q}`, 'Comprueba filtraciones de datos conocidas para este correo.', '#a93434'),
       extCopy('Epieos', 'https://epieos.com', 'Servicios Google, redes sociales y calendarios vinculados al correo.', '#0e7490'),
@@ -502,8 +499,7 @@ function buildSuggestions(type, value){
       extCopy('CNMC Portabilidad', 'https://numeracionyoperadores.cnmc.es/portabilidad/movil', 'Identifica la operadora actual del número (España).', '#a66b00'),
     ];
     case 'username': return [
-      ownTool('rastro-user','Pivote de usuario en redes globales y plataformas españolas.'),
-      ownTool('rastro-socmint','Documenta la investigación SOCMINT: matriz de plataformas, comparador de perfiles y grafo de relaciones.'),
+      ownTool('rastro-huella','Busca el usuario en 78 plataformas (incluidos foros españoles), verifica positivos, correla perfiles y avatares y exporta informe.'),
       ownTool('rastro-social-id','Si es un perfil de Instagram, TikTok o X: obtén su ID numérico permanente y la fecha de creación, aunque cambie el alias.'),
       ownTool('rastro-gh','Si es una cuenta de GitHub: localiza correos asociados.'),
       ext('Google (dork)', `https://www.google.com/search?q=${enc(DK_MODS.user(v)+' (site:x.com OR site:instagram.com OR site:facebook.com OR site:tiktok.com OR site:reddit.com OR site:github.com OR site:t.me)')}`, 'Busca el alias en las redes principales indexadas.', '#5d6b78'),
@@ -550,7 +546,6 @@ function buildSuggestions(type, value){
     default: return [
       ownTool('rastro-person','Si es el nombre de una persona: matriz de dorks, cuaderno de evidencias anti-homónimos, grafo e informe.'),
       ownTool('rastro-link','Para organizar en un grafo las entidades y relaciones que vayas encontrando.'),
-      ownTool('rastro-user','Pivote general por nombre, alias o dato de texto libre.'),
       ownTool('rastro-company','Si es un nombre de empresa: valida NIF/CIF y documenta la investigación societaria.'),
       ext('Google (dork)', `https://www.google.com/search?q=${qq}`, 'Busca el dato entrecomillado en toda la web indexada.', '#5d6b78'),
       extCopy('WebMii', 'https://webmii.com', 'Busca información pública asociada a un nombre.', '#125a9c'),
@@ -778,7 +773,7 @@ const SECTIONS = [
   id:'s04',num:'04',title:'Correos Electrónicos',color:'#a66b00',
   subs:[
     {label:'⭐ RASTRO (propia)',links:[
-      {name:'RASTRO · USER',url:'https://s3gad3.github.io/rastro-user/',desc:'Pivote OSINT por email: redes globales, plataformas españolas, gestión de caso y grafo de relaciones.',tags:['rastro','email','pivote']},
+      {name:'RASTRO · HUELLA',url:'https://github.com/S3GAD3/rastro-huella-extension/releases',desc:'Extensión: comprueba un email en 17 servicios sin notificar al titular, pivota sobre los hallazgos y exporta informe con SHA-256.',tags:['rastro','email','pivote','extensión']},
       {name:'RASTRO · HEADER',url:'https://s3gad3.github.io/rastro-header/',desc:'Análisis forense de cabeceras: SPF/DKIM/DMARC, ruta SMTP, anomalías e indicadores de suplantación.',tags:['rastro','cabeceras','forense']},
     ]},
     {label:'Búsqueda e Identificación',links:[
@@ -823,6 +818,9 @@ const SECTIONS = [
 {
   id:'s05',num:'05',title:'Nombres de Usuario',color:'#3949ab',
   subs:[
+    {label:'⭐ RASTRO (propia)',links:[
+      {name:'RASTRO · HUELLA',url:'https://github.com/S3GAD3/rastro-huella-extension/releases',desc:'Extensión: busca un usuario en 78 plataformas (incluidos foros españoles), verifica cada positivo contra un alias inexistente, correla perfiles y avatares y exporta informe con SHA-256.',tags:['rastro','username','pivote','extensión']},
+    ]},
     {label:'Búsqueda Masiva',links:[
       {name:'WhatsMyName (Streamlit)',url:'https://whatsmyname.streamlit.app',desc:'Versión web de WhatsMyName. Busca un nombre de usuario en +600 plataformas sin instalar nada.',tags:['masivo','600 plataformas','web']},
       {name:'WhatsMyName App',url:'https://whatsmyname.app',desc:'Herramienta principal de búsqueda de username en más de 600 plataformas simultáneamente.',tags:['masivo','open source','600 redes']},
@@ -855,7 +853,6 @@ const SECTIONS = [
   id:'s06',num:'06',title:'Redes Sociales · SOCMINT',color:'#6b46c1',
   subs:[
     {label:'⭐ RASTRO (propia)',links:[
-      {name:'RASTRO · SOCMINT',url:'https://s3gad3.github.io/rastro-socmint/',desc:'Matriz de descubrimiento multiplataforma, comparador de perfiles, decodificador de IDs y grafo de relaciones para casos SOCMINT.',tags:['rastro','socmint','caso']},
       {name:'RASTRO · SOCIAL ID',url:'https://github.com/S3GAD3/rastro-social-id-extension/releases',desc:'Extensión: ID numérico de perfiles de Instagram, TikTok y X (y ID → username en Instagram y X), fecha de creación derivada del ID, lotes e informe con SHA-256.',tags:['rastro','instagram','tiktok','x','ID','extensión']},
     ]},
     {label:'Instagram',links:[
@@ -1160,6 +1157,7 @@ const SECTIONS = [
     {label:'Registros España y Europa',links:[
       {name:'InfoNIF',url:'https://infonif.economia3.com',desc:'Consulta de empresas españolas por NIF/CIF: datos de contacto, actividad y estado.',tags:['españa','NIF','CIF']},
       {name:'DatosCIF',url:'https://www.datoscif.es',desc:'Base de datos de empresas españolas con CIF, actividad CNAE y datos de contacto.',tags:['españa','CIF','CNAE']},
+      {name:'Filings.es',url:'https://filings.es',desc:'Consulta de información mercantil de empresas españolas a partir de su denominación o CIF.',tags:['españa','registro mercantil','CIF']},
       {name:'LibreBOR',url:'https://librebor.me/borme/busqueda/',desc:'Búsqueda gratuita en el BORME (Boletín Oficial del Registro Mercantil) español.',tags:['BORME','registro mercantil','españa']},
       {name:'BORME BOE',url:'https://www.boe.es/diario_borme/',desc:'Boletín Oficial del Registro Mercantil oficial. Nombramientos, ceses y actos societarios.',tags:['BORME','oficial','españa']},
       {name:'Transparencia.gob.es',url:'https://transparencia.gob.es',desc:'Portal de transparencia español. Contratos públicos, subvenciones y datos de organismos.',tags:['transparencia','contratos','españa']},
@@ -1168,6 +1166,7 @@ const SECTIONS = [
     ]},
     {label:'Directorios Globales',links:[
       {name:'OpenCorporates',url:'https://opencorporates.com',desc:'Mayor base de datos abierta de empresas del mundo. Cubre más de 200 jurisdicciones.',tags:['global','abierto','200 países']},
+      {name:'OpenCheck',url:'https://opencheck.world/',desc:'Herramienta gratuita y de código abierto que muestra quién posee y controla una empresa y sus señales de riesgo, cruzando registros abiertos vinculados por LEI.',tags:['global','titularidad','LEI','abierto']},
       {name:'Crunchbase',url:'https://www.crunchbase.com',desc:'Startups y empresas tecnológicas con inversiones, fundadores y rondas de financiación.',tags:['startups','inversión','tecnología']},
       {name:'GLEIF',url:'https://search.gleif.org/#/search/',desc:'Global Legal Entity Identifier. Identificadores únicos de entidades legales a nivel mundial.',tags:['LEI','legal','global']},
       {name:'BrownBook',url:'https://www.brownbook.net',desc:'Directorio de empresas globales con información de contacto y localización.',tags:['directorio','contacto','global']},
@@ -1311,6 +1310,7 @@ const SECTIONS = [
   isExtensions:true,
   subs:[
     {label:'⭐ RASTRO (extensiones propias)',links:[
+      {name:'RASTRO · HUELLA',url:'https://github.com/S3GAD3/rastro-huella-extension/releases',browser:'chrome',icon:'👣',desc:'Comprueba usernames (78 plataformas) y emails (17 servicios) desde el navegador, sin servidor ni API keys: verificación de positivos, pivotes, correlación de avatares e informe con SHA-256.',tags:['rastro','username','email','extensión']},
       {name:'RASTRO · ADS',url:'https://github.com/S3GAD3/rastro-ads/releases',browser:'chrome',icon:'💰',desc:'Documenta indicios de monetización, analítica y publicidad en una web: pub-IDs, GA/GTM, píxeles de Meta/TikTok e identificadores UET.',tags:['rastro','ads','analítica','monetización']},
       {name:'RASTRO · PAYPAL',url:'https://github.com/S3GAD3/rastro-paypal/releases',browser:'chrome',icon:'💳',desc:'Investiga perfiles públicos de PayPal.Me a partir de username, correo o teléfono. Solo datos mostrados públicamente por PayPal.',tags:['rastro','paypal','financiero']},
       {name:'RASTRO · CONTACT',url:'https://github.com/S3GAD3/rastro-contact-extension/releases',browser:'chrome',icon:'📇',desc:'Extrae, normaliza y analiza históricamente datos de contacto de una web: emails, teléfonos y redes, incluidos formatos ofuscados.',tags:['rastro','contacto','wayback']},
