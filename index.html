@@ -392,6 +392,9 @@ const RASTRO_TOOLS = [
   {id:'rastro-huella', name:'RASTRO · HUELLA', tag:'Extensión · Username & Email', icon:'👣', color:'#125a9c', isExtension:true,
     desc:'Extensión que comprueba un nombre de usuario (78 adaptadores: GitHub, Instagram, X, Reddit, foros españoles…) o un email (17 adaptadores sin notificar al titular) desde el propio navegador, sin servidor ni API keys. Verifica cada positivo contra un alias inexistente, pivota sobre usuarios/emails/enlaces hallados, correla nombres, ubicaciones, fechas y avatares (hash perceptual) y exporta informe TXT/HTML/JSON/CSV con registro de peticiones y SHA-256.',
     repo:'https://github.com/S3GAD3/rastro-huella-extension'},
+  {id:'rastro-ig-relations', name:'RASTRO · IG-RELATIONS', tag:'Extensión · Relaciones de Instagram', icon:'🔗', color:'#c13584', isExtension:true,
+    desc:'Extensión que registra los seguidores y seguidos que Instagram muestra a la sesión del investigador mientras desplaza la lista, fusiona varios perfiles objetivo en un mismo caso e identifica recíprocos (círculo cercano), perfiles comunes entre objetivos y rutas entre perfiles en un grafo interactivo. Etiquetas y notas por perfil, cobertura frente a la cifra declarada, registro de actividad y exportación con SHA-256: paquete ZIP, informe HTML/PDF, Excel, CSV para Maltego/i2/Gephi, GEXF, GraphML y PNG.',
+    repo:'https://github.com/S3GAD3/rastro-ig-relations'},
   {id:'rastro-ads', name:'RASTRO · ADS', tag:'Extensión · Monetización y Ads', icon:'💰', color:'#a66b00', isExtension:true,
     desc:'Extensión de navegador que documenta indicios de monetización, analítica y publicidad en una web: pub-IDs, Google Analytics/GTM, píxeles de Meta/TikTok e identificadores UET. Exporta informe con verificación SHA-256.',
     repo:'https://github.com/S3GAD3/rastro-ads'},
@@ -500,6 +503,7 @@ function buildSuggestions(type, value){
     ];
     case 'username': return [
       ownTool('rastro-huella','Busca el usuario en 78 plataformas (incluidos foros españoles), verifica positivos, correla perfiles y avatares y exporta informe.'),
+      ownTool('rastro-ig-relations','Si es un perfil de Instagram: captura sus seguidores y seguidos y analiza en grafo recíprocos, perfiles comunes y rutas.'),
       ownTool('rastro-social-id','Si es un perfil de Instagram, TikTok o X: obtén su ID numérico permanente y la fecha de creación, aunque cambie el alias.'),
       ownTool('rastro-gh','Si es una cuenta de GitHub: localiza correos asociados.'),
       ext('Google (dork)', `https://www.google.com/search?q=${enc(DK_MODS.user(v)+' (site:x.com OR site:instagram.com OR site:facebook.com OR site:tiktok.com OR site:reddit.com OR site:github.com OR site:t.me)')}`, 'Busca el alias en las redes principales indexadas.', '#5d6b78'),
@@ -853,6 +857,7 @@ const SECTIONS = [
   id:'s06',num:'06',title:'Redes Sociales · SOCMINT',color:'#6b46c1',
   subs:[
     {label:'⭐ RASTRO (propia)',links:[
+      {name:'RASTRO · IG-RELATIONS',url:'https://github.com/S3GAD3/rastro-ig-relations/releases',desc:'Extensión: captura seguidores y seguidos de uno o varios perfiles de Instagram y los analiza en grafo (recíprocos, comunes entre objetivos, rutas), con exportación para Maltego/i2/Gephi y SHA-256.',tags:['rastro','instagram','seguidores','grafo','extensión']},
       {name:'RASTRO · SOCIAL ID',url:'https://github.com/S3GAD3/rastro-social-id-extension/releases',desc:'Extensión: ID numérico de perfiles de Instagram, TikTok y X (y ID → username en Instagram y X), fecha de creación derivada del ID, lotes e informe con SHA-256.',tags:['rastro','instagram','tiktok','x','ID','extensión']},
     ]},
     {label:'Instagram',links:[
@@ -1317,6 +1322,7 @@ const SECTIONS = [
       {name:'RASTRO · PAYINT',url:'https://github.com/S3GAD3/rastro-payint-extension/releases',browser:'chrome',icon:'💸',desc:'Analiza pasarelas de pago y checkouts: proveedor, IDs de comerciante, descriptores bancarios e identificadores de transacción. Exporta con verificación SHA-256.',tags:['rastro','pagos','financiero']},
       {name:'RASTRO · CAPTURE',url:'https://github.com/S3GAD3/rastro-capture-extension/releases',browser:'chrome',icon:'📸',desc:'Documenta y preserva contenido de redes sociales y webs: capturas MHTML/JSON, grabación de vídeo y descarga masiva de medios en un paquete verificable.',tags:['rastro','captura','preservación']},
       {name:'RASTRO · DOMAIN',url:'https://github.com/S3GAD3/rastro-domain-extension/releases',browser:'chrome',icon:'🌐',desc:'Investiga un dominio: WHOIS/RDAP, DNS (A, AAAA, NS, MX, TXT) y empresa/ISP que aloja el servidor. Acepta dominios, URLs y correos. Exporta con hash SHA-256.',tags:['rastro','dominio','whois','dns']},
+      {name:'RASTRO · IG-RELATIONS',url:'https://github.com/S3GAD3/rastro-ig-relations/releases',browser:'chrome',icon:'🔗',desc:'Captura seguidores y seguidos de perfiles de Instagram mientras desplazas la lista, cruza varios objetivos y detecta recíprocos y comunes en un grafo. Exporta paquete de evidencias con SHA-256.',tags:['rastro','instagram','seguidores','grafo']},
       {name:'RASTRO · SOCIAL ID',url:'https://github.com/S3GAD3/rastro-social-id-extension/releases',browser:'chrome',icon:'🆔',desc:'ID numérico de perfiles de Instagram, TikTok y X y conversión inversa ID → username (Instagram y X). Lotes, fecha de creación desde el ID, historial JSON/CSV e informe HTML/TXT con hash SHA-256. Chrome/Edge.',tags:['rastro','socmint','ID','instagram','tiktok','x']},
       {name:'RASTRO · IP',url:'https://github.com/S3GAD3/rastro-ip-extension/releases',browser:'chrome',icon:'🛰️',desc:'Investiga IPv4/IPv6: geolocalización, ISP, DNS inverso, WHOIS/RDAP, ASN, contacto de abuso y detección de VPN/proxy/hosting. Exporta con hash SHA-256.',tags:['rastro','ip','red']},
     ]},
