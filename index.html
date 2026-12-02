@@ -82,6 +82,22 @@ header.masthead::before{content:'';position:absolute;inset:0;background-image:li
 .sugg-btn:hover{filter:brightness(1.12);}
 .no-detect{font-size:12.5px;color:var(--muted);margin-top:14px;}
 
+/* ── ACADEMIA ─────────────────────────────────────── */
+.academia{max-width:1400px;margin:34px auto 0;padding:0 28px;}
+.academia-card{position:relative;overflow:hidden;display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:center;background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 55%,#123f73 100%);color:#fff;border-radius:10px;padding:28px 30px;box-shadow:0 10px 28px rgba(7,26,51,.22);border-left:6px solid var(--sky);}
+.academia-card::after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(94,177,255,.22),transparent 70%);pointer-events:none;}
+.academia-kicker{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);}
+.academia-title{font-family:'Oswald',sans-serif;font-size:27px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin:4px 0 8px;}
+.academia-desc{font-size:14.5px;line-height:1.6;color:#d5e3f3;max-width:640px;}
+.academia-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+.academia-chips span{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(94,177,255,.35);border-radius:14px;padding:4px 11px;color:#eaf3ff;}
+.academia-side{display:flex;flex-direction:column;gap:12px;align-items:stretch;position:relative;z-index:1;}
+.academia-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;}
+.academia-stats div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:7px;padding:10px 4px;font-size:11px;color:#c7d8ec;text-transform:uppercase;letter-spacing:.05em;}
+.academia-stats b{display:block;font-family:'Oswald',sans-serif;font-size:24px;color:#fff;letter-spacing:0;}
+.academia-btn{display:block;text-align:center;background:var(--sky);color:var(--navy);font-weight:800;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border-radius:6px;padding:13px 0;transition:filter .15s,transform .15s;}
+.academia-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.academia-note{font-size:11.5px;color:#a9bfd8;text-align:center;}
 /* ── RASTRO TOOLKIT ─────────────────────────────────── */
 .rastro-hero{max-width:1400px;margin:46px auto 0;padding:0 28px;}
 .rastro-hero h2{font-family:'Oswald',sans-serif;font-size:23px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--navy);display:flex;align-items:center;gap:10px;}
@@ -255,6 +271,9 @@ footer a:hover{text-decoration:underline;}
   .links-grid,.dorks-grid,.training-grid{grid-template-columns:1fr;}
   #infoPanel{width:100%;}
   .rastro-grid{grid-template-columns:1fr;}
+  .academia{padding:0 14px;margin-top:30px;}
+  .academia-card{grid-template-columns:1fr;padding:22px 20px;}
+  .academia-title{font-size:22px;}
 }
 @media(max-width:420px){
   .masthead-title{font-size:32px;}
@@ -279,10 +298,10 @@ footer a:hover{text-decoration:underline;}
       </a>
     </div>
     <h1 class="masthead-title">RASTRO <span class="accent">OSINT</span></h1>
-    <p class="masthead-sub">Repositorio de herramientas de fuentes abiertas para investigación de cibercrimen y ciberinteligencia. Kit RASTRO propio + catálogo curado de recursos OSINT.</p>
+    <p class="masthead-sub">Repositorio de herramientas de fuentes abiertas para investigación de cibercrimen y ciberinteligencia. Kit RASTRO propio, <a href="#academia" style="color:var(--sky);font-weight:700;text-decoration:none">Academia OSINT</a> y catálogo curado de recursos OSINT.</p>
     <div class="masthead-stats">
       <div><b id="statTotal">0</b>recursos catalogados</div>
-      <div><b>17</b>categorías</div>
+      <div><b id="statSections">0</b>categorías</div>
       <div><b id="statRastroCount">0</b>herramientas RASTRO propias</div>
     </div>
   </div>
@@ -312,6 +331,28 @@ footer a:hover{text-decoration:underline;}
   <h2>🛡 Kit RASTRO — Herramientas propias</h2>
   <p class="lead">Suite de herramientas de investigación OSINT desarrolladas por S3GAD3: apps web de pivote y extensiones de navegador. Funcionan sin backend ni claves de API, con gestión de caso y exportación de informes.</p>
   <div class="rastro-grid" id="rastroGrid"></div>
+</section>
+
+<section class="academia" id="academia">
+  <div class="academia-card">
+    <div>
+      <div class="academia-kicker">🎓 Formación propia · Gratuita · En español</div>
+      <h2 class="academia-title">RASTRO · Academia OSINT</h2>
+      <p class="academia-desc">Aprende a investigar en fuentes abiertas con un itinerario práctico de OSINT y ciberinteligencia: lecciones cortas, exámenes por nivel y una sala de entrenamiento con casos ficticios para practicar sin riesgos.</p>
+      <div class="academia-chips">
+        <span>OSINT</span><span>SOCMINT</span><span>Email</span><span>Imágenes</span><span>Infraestructura</span><span>Análisis de inteligencia</span><span>Código ético</span>
+      </div>
+    </div>
+    <div class="academia-side">
+      <div class="academia-stats">
+        <div><b>6</b>niveles</div>
+        <div><b>13</b>juegos</div>
+        <div><b>XP</b>rangos</div>
+      </div>
+      <a class="academia-btn" href="https://s3gad3.github.io/rastro-academia-osint/" target="_blank" rel="noopener">Entrar en la Academia ↗</a>
+      <div class="academia-note">Sin registro · El progreso se guarda en tu navegador</div>
+    </div>
+  </div>
 </section>
 
 <nav class="sticky-bar" id="stickyBar">
@@ -665,7 +706,7 @@ const SECTIONS = [
       {name:'Synapsint',url:'https://synapsint.com',desc:'Herramienta OSINT que combina búsqueda de IPs, dominios, emails y teléfonos en una sola interfaz.',tags:['IP','dominio','email','teléfono']},
     ]},
     {label:'Búsqueda en Código y Archivos',links:[
-      {name:'GitHub OSINT',url:'https://github.com/sinwindie/OSINT/find/master',desc:'Repositorio con colección de herramientas y recursos OSINT organizados para investigadores.',tags:['github','repositorio','recursos']},
+      {name:'GitHub OSINT (Sinwindie)',url:'https://github.com/sinwindie/OSINT',desc:'Repositorio de Sinwindie (OSINT Dojo) con diagramas de superficie de ataque, recursos y herramientas OSINT para investigadores.',tags:['github','repositorio','recursos']},
       {name:'Grep.app',url:'https://grep.app',desc:'Búsqueda de código fuente en repositorios GitHub públicos. Localiza credenciales o datos expuestos.',tags:['código','github','credenciales']},
       {name:'PublicWWW',url:'https://publicwww.com',desc:'Motor que busca en el código fuente de páginas web. Encuentra webs con un script o fragmento concreto.',tags:['código fuente','web','análisis']},
     ]},
@@ -905,7 +946,6 @@ const SECTIONS = [
       {name:'YouTube Geofind',url:'https://mattw.io/youtube-geofind/',desc:'Busca vídeos de YouTube por área geográfica en un mapa interactivo.',tags:['youtube','mapa','geolocalización']},
     ]},
     {label:'Twitter / X',links:[
-      {name:'Social Bearing',url:'https://socialbearing.com',desc:'Análisis de cuentas y tweets: estadísticas, actividad, idioma y horarios de publicación.',tags:['twitter','análisis','estadísticas']},
       {name:'Cache Digital Digging',url:'https://cache.digitaldigging.org',desc:'Herramienta para acceder a versiones cacheadas de perfiles y tweets de Twitter/X.',tags:['twitter','caché','histórico']},
     ]},
     {label:'Discord y Reddit',links:[
@@ -1356,22 +1396,31 @@ const SECTIONS = [
   id:'s17',num:'17',title:'Formación OSINT',color:'#1e3a5f',
   isTraining:true,
   subs:[
-    {label:'Vídeos YouTube',links:[
-      {name:'OSINT Curious Project',url:'https://www.youtube.com/@OSINTCurious',type:'yt',desc:'Canal de referencia en inglés con casos prácticos, entrevistas y técnicas OSINT.',tags:['inglés','práctico','referencia']},
-      {name:'Sector OSINT (Español)',url:'https://www.youtube.com/@SectorOSINT',type:'yt',desc:'Canal en español con tutoriales de herramientas y casos reales de investigación.',tags:['español','tutoriales','herramientas']},
-      {name:'Bellingcat',url:'https://www.youtube.com/@bellingcat',type:'yt',desc:'Investigaciones reales paso a paso: geolocalización, verificación y SOCMINT.',tags:['inglés','investigaciones','geolocalización']},
-      {name:'Ciberpatrulla',url:'https://ciberpatrulla.com',type:'yt',desc:'Portal español de OSINT creado por un investigador especializado con formación en INTERPOL.',tags:['español','OSINT','INTERPOL']},
+    {label:'⭐ RASTRO Academia (propia)',links:[
+      {name:'RASTRO · Academia OSINT',url:'https://s3gad3.github.io/rastro-academia-osint/',type:'course',desc:'Academia gratuita en español de OSINT y ciberinteligencia: 6 niveles conectados con lecciones cortas, exámenes, 13 juegos de entrenamiento con casos ficticios, rangos, insignias, glosario del investigador y código ético. El progreso se guarda en el navegador.',tags:['rastro','español','formación','gamificada']},
+    ]},
+    {label:'Canales de YouTube',links:[
+      {name:'Bellingcat',url:'https://www.youtube.com/@bellingcat',type:'yt',desc:'Investigaciones reales y tutoriales de herramientas abiertas: geolocalización, verificación y SOCMINT. Incluye los directos «Open Source Challenges».',tags:['inglés','investigaciones','geolocalización']},
+      {name:'Benjamin Strick',url:'https://www.youtube.com/c/Bendobrown',type:'yt',desc:'Serie «Let\'s Geolocate» y otros vídeos de geolocalización e investigación con fuentes abiertas, paso a paso.',tags:['inglés','geolocalización','práctico']},
+      {name:'The OSINT Curious Project (archivo)',url:'https://www.youtube.com/channel/UCjzceWf-OT3ImIKztzGkipA',type:'yt',desc:'Archivo de webcasts, «10 Minute Tips» y directos sobre técnicas y herramientas OSINT. El proyecto cerró en marzo de 2023, pero los vídeos siguen disponibles.',tags:['inglés','archivo','referencia']},
+    ]},
+    {label:'Vídeos recomendados',links:[
       {name:'Vídeo OSINT básico',url:'https://youtu.be/rm-SKJcgOPw',type:'yt',desc:'Vídeo introductorio sobre técnicas y herramientas OSINT básicas para investigadores.',tags:['básico','introducción','youtube']},
       {name:'Vídeo técnicas OSINT',url:'https://youtu.be/BIh6UqnCFXQ',type:'yt',desc:'Vídeo sobre técnicas avanzadas de investigación OSINT.',tags:['técnicas','avanzado','youtube']},
       {name:'Vídeo herramientas OSINT',url:'https://youtu.be/0mmsShIqMIk',type:'yt',desc:'Demostración práctica de herramientas OSINT esenciales para investigadores.',tags:['herramientas','práctico','youtube']},
       {name:'Vídeo live OSINT',url:'https://www.youtube.com/live/I-AdksyviPM',type:'yt',desc:'Sesión en directo de investigación OSINT con demostración de técnicas y herramientas.',tags:['live','directo','youtube']},
     ]},
-    {label:'Artículos y Guías',links:[
+    {label:'Guías y Directorios',links:[
       {name:'Bellingcat Online Investigation Toolkit',url:'https://docs.google.com/spreadsheets/d/18rtqh8EG2q1xBo2cLNyhIDuK9jrPGwYr9DI2UncoqJQ',type:'doc',desc:'Hoja con más de 500 herramientas OSINT organizadas por categoría. La referencia del sector.',tags:['directorio','500+ herramientas','referencia']},
       {name:'OSINT Framework',url:'https://osintframework.com',type:'doc',desc:'Árbol interactivo de herramientas OSINT organizadas por tipo de investigación.',tags:['framework','directorio','interactivo']},
+      {name:'Ciberpatrulla',url:'https://ciberpatrulla.com',type:'doc',desc:'Portal español de OSINT con guías, herramientas y técnicas de investigación en fuentes abiertas.',tags:['español','OSINT','guías']},
       {name:'Guía búsqueda avanzada LinkedIn',url:'https://nubela.co/blog/how-to-find-anyone-with-an-advanced-linkedin-people-search/',type:'doc',desc:'Guía completa para encontrar a cualquier persona usando la búsqueda avanzada de LinkedIn.',tags:['linkedin','guía','búsqueda']},
       {name:'Phishing Investigation OSINT',url:'https://osintteam.blog/from-inbox-to-intel-a-deep-dive-into-phishing-investigation-via-osint-d0c7ece36070',type:'doc',desc:'Guía profunda sobre investigación de phishing usando técnicas OSINT.',tags:['phishing','investigación','guía']},
+    ]},
+    {label:'Práctica y Retos',links:[
       {name:'Trace Labs CTF',url:'https://www.tracelabs.org',type:'course',desc:'CTF OSINT para búsqueda de personas desaparecidas. Formación práctica con impacto real.',tags:['CTF','práctica','personas']},
+      {name:'OSINT Dojo',url:'https://www.osintdojo.com/',type:'course',desc:'Itinerario gratuito por rangos e insignias creado por Sinwindie (exanalista de INTERPOL), con recursos, retos y canal de YouTube.',tags:['inglés','rangos','retos']},
+      {name:'Gralhix (Sofia Santos)',url:'https://gralhix.com',type:'course',desc:'Ejercicios y guías de práctica OSINT de la analista Sofia Santos, con soluciones publicadas por la comunidad.',tags:['inglés','ejercicios','práctica']},
     ]},
   ]
 },
@@ -1409,6 +1458,7 @@ SECTIONS.forEach(s => {
 });
 document.getElementById('totalCount').textContent = total;
 document.getElementById('statTotal').textContent = total + RASTRO_TOOLS.length;
+document.getElementById('statSections').textContent = SECTIONS.length;
 
 const secNav = document.getElementById('secNav');
 SECTIONS.forEach(s => {
