@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RASTRO OSINT · S3GAD3</title>
-<meta name="description" content="Repositorio de herramientas OSINT para investigación de cibercrimen. Kit RASTRO y catálogo completo de fuentes abiertas.">
+<meta name="description" content="Investigación en fuentes abiertas en español: catálogo curado con recursos útiles para España, herramientas propias que funcionan en el navegador y formación gratuita.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23071a33'/%3E%3Cpath d='M12 4l7 3v5c0 4.5-3 7.5-7 8.5-4-1-7-4-7-8.5V7l7-3z' fill='%235eb1ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -51,6 +51,8 @@ header.masthead::before{content:'';position:absolute;inset:0;background-image:li
 .masthead-sub{margin-top:12px;color:#c3d3e6;font-size:16.5px;max-width:700px;}
 .masthead-stats{margin-top:20px;display:flex;gap:26px;flex-wrap:wrap;font-size:13.5px;color:#8fa5be;letter-spacing:.03em;}
 .masthead-stats b{color:#fff;font-size:18px;display:block;font-family:'Oswald',sans-serif;}
+.masthead-note{margin-top:10px;font-size:12.5px;color:#8fa5be;max-width:700px;}
+.masthead-note:empty{display:none;}
 
 /* ── SEARCH HERO ────────────────────────────────────── */
 .search-hero{max-width:1020px;margin:-30px auto 0;position:relative;z-index:60;padding:0 20px;}
@@ -243,6 +245,7 @@ main{padding:34px 28px 90px;max-width:1400px;margin:0 auto;}
 
 /* ── FOOTER ─────────────────────────────────────────── */
 footer{background:var(--navy);color:#9fb4cc;padding:26px 28px;text-align:center;font-size:13.5px;}
+.footer-updated{margin-top:6px;font-size:12px;color:#7f95ad;}
 footer a{color:var(--sky);text-decoration:none;font-weight:600;}
 footer a:hover{text-decoration:underline;}
 
@@ -281,7 +284,7 @@ footer a:hover{text-decoration:underline;}
   .masthead-logo img{width:170px;max-width:75%;}
 }
 
-/* ── NAVIDAD (se muestra del 1 de diciembre al 7 de enero) ── */
+/* ── NAVIDAD: desactivada por defecto (ver XMAS_ENABLED en el script). Si se activa, solo del 1 dic al 7 ene ── */
 .xmas-only{display:none !important;}
 body.xmas .xmas-only{display:block !important;}
 body.xmas .xmas-flex{display:flex !important;}
@@ -347,12 +350,13 @@ body.xmas .rastro-hero h2::after{content:'🎄';font-size:20px;margin-left:4px;}
       </a>
     </div>
     <h1 class="masthead-title">RASTRO <span class="accent">OSINT</span></h1>
-    <p class="masthead-sub">Repositorio de herramientas de fuentes abiertas para investigación de cibercrimen y ciberinteligencia. Kit RASTRO propio, <a href="#academia" style="color:var(--sky);font-weight:700;text-decoration:none">Academia OSINT</a> y catálogo curado de recursos OSINT.</p>
+    <p class="masthead-sub">Investigación en fuentes abiertas, en español. Un catálogo curado con recursos útiles para España, herramientas propias que funcionan en el navegador y formación gratuita en la <a href="#academia" style="color:var(--sky);font-weight:700;text-decoration:none">Academia OSINT</a>.</p>
     <div class="masthead-stats">
-      <div><b id="statTotal">0</b>recursos catalogados</div>
+      <div><b id="statTotal">0</b>recursos únicos</div>
       <div><b id="statSections">0</b>categorías</div>
       <div><b id="statRastroCount">0</b>herramientas RASTRO propias</div>
     </div>
+    <p class="masthead-note" id="statNote"></p>
     <div class="xmas-card xmas-only xmas-flex" role="note" aria-label="Felicitación navideña">
       <svg class="xmas-tree" viewBox="0 0 74 86" aria-hidden="true">
           <rect x="32" y="70" width="10" height="11" rx="2" fill="#7a4a24"/>
@@ -415,9 +419,9 @@ body.xmas .rastro-hero h2::after{content:'🎄';font-size:20px;margin-left:4px;}
     </div>
     <div class="academia-side">
       <div class="academia-stats">
-        <div><b>6</b>niveles</div>
-        <div><b>13</b>juegos</div>
-        <div><b>XP</b>rangos</div>
+        <div><b>8</b>niveles</div>
+        <div><b>22</b>prácticas</div>
+        <div><b>8</b>rangos</div>
       </div>
       <a class="academia-btn" href="https://s3gad3.github.io/rastro-academia-osint/" target="_blank" rel="noopener">Entrar en la Academia ↗</a>
       <div class="academia-note">Sin registro · El progreso se guarda en tu navegador</div>
@@ -435,7 +439,7 @@ body.xmas .rastro-hero h2::after{content:'🎄';font-size:20px;margin-left:4px;}
     <button class="sec-pill active" data-sec="all">Todas</button>
   </div>
   <button class="sb-arrow sb-arrow-r" id="sbArrowR" type="button" aria-label="Desplazar secciones a la derecha">&#8250;</button>
-  <div class="sb-count">Total: <b id="totalCount">0</b></div>
+  <div class="sb-count"><b id="totalCount">0</b> recursos únicos</div>
 </nav>
 
 <main id="main"></main>
@@ -463,9 +467,11 @@ body.xmas .rastro-hero h2::after{content:'🎄';font-size:20px;margin-left:4px;}
 <script>
 /* NAVIDAD: nieve y felicitación del 1 de diciembre al 7 de enero */
 (function(){
+  // Desactivado por defecto. Para reactivarlo en temporada, pon XMAS_ENABLED = true.
+  const XMAS_ENABLED=false;
   const now=new Date(), m=now.getMonth(), d=now.getDate();
   const season=(m===11)||(m===0&&d<=7);
-  if(!season) return;
+  if(!XMAS_ENABLED||!season) return;
   document.body.classList.add('xmas');
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cv=document.getElementById('xmasSnow'), btn=document.getElementById('xmasToggle');
@@ -510,6 +516,7 @@ body.xmas .rastro-hero h2::after{content:'🎄';font-size:20px;margin-left:4px;}
 
 <footer>
   Mantenido por <a href="https://github.com/S3GAD3" target="_blank" rel="noopener">S3GAD3</a> · Investigación OSINT y ciberinteligencia · Úsese conforme al marco legal vigente.
+  <div class="footer-updated">Última actualización: diciembre de 2026</div>
 </footer>
 
 <script>
@@ -575,10 +582,10 @@ const RASTRO_TOOLS = [
     desc:'Extensión para documentar y preservar contenido de redes sociales (Instagram, TikTok y webs genéricas): publicaciones, perfiles y metadatos, capturas MHTML/JSON, grabación de vídeo por pestaña y descarga masiva de medios. Exporta paquete ZIP con informe, manifiesto y verificación SHA-256, sin servidores ni telemetría.',
     repo:'https://github.com/S3GAD3/rastro-capture-extension'},
   {id:'rastro-ip', name:'RASTRO · IP', tag:'Extensión · Direcciones IP · v0.4', icon:'🛰️', color:'#0d9488', isExtension:true,
-    desc:'Extensión que analiza una IPv4/IPv6 en una sola consulta contra siete fuentes en paralelo y sin claves API (IPWhois, ipapi.is, IPinfo, RIPEstat, DNS-over-HTTPS, Tor Onionoo y RDAP del RIR): geolocalización, ISP, ASN y prefijo, contacto de abuso, VPN/proxy/Tor/centro de datos/red móvil y discrepancias entre proveedores. Valoración operativa con el requerimiento al operador, fecha del hecho y ficha para atestado (16 × 6,1 cm) lista para pegar, además de TXT/HTML/JSON/PDF con SHA-256.',
+    desc:'Extensión que analiza una IPv4/IPv6 en una sola consulta contra siete fuentes en paralelo y sin claves API (IPWhois, ipapi.is, IPinfo, RIPEstat, DNS-over-HTTPS, Tor Onionoo y RDAP del RIR): geolocalización, ISP, ASN y prefijo, contacto de abuso, VPN/proxy/Tor/centro de datos/red móvil y discrepancias entre proveedores. Orientación sobre qué datos solicitar al operador, fecha y hora de referencia y ficha resumen (16 × 6,1 cm) lista para pegar en un informe de investigación, además de TXT/HTML/JSON/PDF con SHA-256.',
     repo:'https://github.com/S3GAD3/rastro-ip-extension'},
   {id:'rastro-domain', name:'RASTRO · DOMAIN', tag:'Extensión · Nombres de Dominio · v0.3', icon:'🌐', color:'#4f46e5', isExtension:true,
-    desc:'Hermana de RASTRO · IP para dominios, URLs y correos: RDAP del registro y del registrador (fechas, estado, titular visible, abuso), DNS completo con SPF/DMARC, certificados y subdominios en crt.sh, primera y última captura en Wayback y empresa que aloja. Alertas de phishing (dominio reciente, homógrafos IDN, plataformas gratuitas, CDN que oculta el origen…), valoración de requerimientos al registrador y al alojamiento, y ficha para atestado lista para pegar, con exportación TXT/HTML/JSON/PDF y SHA-256.',
+    desc:'Hermana de RASTRO · IP para dominios, URLs y correos: RDAP del registro y del registrador (fechas, estado, titular visible, abuso), DNS completo con SPF/DMARC, certificados y subdominios en crt.sh, primera y última captura en Wayback y empresa que aloja. Alertas de phishing (dominio reciente, homógrafos IDN, plataformas gratuitas, CDN que oculta el origen…), orientación sobre qué datos solicitar al registrador y al alojamiento, y ficha resumen lista para pegar en un informe de investigación, con exportación TXT/HTML/JSON/PDF y SHA-256.',
     repo:'https://github.com/S3GAD3/rastro-domain-extension'},
   {id:'rastro-social-id', name:'RASTRO · SOCIAL ID', tag:'Extensión · IDs de Perfiles Sociales', icon:'🆔', color:'#c026d3', isExtension:true,
     desc:'Extensión que obtiene el ID numérico de perfiles de Instagram, TikTok y X (y la conversión inversa ID → username en Instagram y X). Consultas individuales o por lotes, fecha de creación derivada del ID (Snowflake en X, 32 bits en TikTok), FBID/secUid, foto embebida, historial exportable JSON/CSV e informe HTML/TXT con hash SHA-256 por registro y descarga.',
@@ -680,7 +687,7 @@ function buildSuggestions(type, value){
       ext('Reddit', `https://www.reddit.com/user/${q}`, 'Abre directamente el perfil si existe en Reddit.', '#a66b00'),
     ];
     case 'domain': return [
-      ownTool('rastro-domain','RDAP, DNS, certificados, Wayback y alojamiento, con alertas de phishing y ficha para atestado.'),
+      ownTool('rastro-domain','RDAP, DNS, certificados, Wayback y alojamiento, con alertas de phishing y ficha resumen para el informe.'),
       ownTool('rastro-web','WHOIS/RDAP, DNS, certificados y correlación de infraestructura.'),
       ownTool('rastro-company','Si el dominio es corporativo: valida NIF/CIF y genera el grafo de relaciones de la empresa.'),
       ext('Google (dork)', `https://www.google.com/search?q=${enc('site:*.'+DK_MODS.domain(v)+' -site:www.'+DK_MODS.domain(v))}`, 'Subdominios del objetivo indexados en Google.', '#5d6b78'),
@@ -691,7 +698,7 @@ function buildSuggestions(type, value){
       ext('Shodan', `https://www.shodan.io/search?query=hostname%3A${q}`, 'Servicios y puertos expuestos asociados al dominio.', '#287a4b'),
     ];
     case 'ip': return [
-      ownTool('rastro-ip','Siete fuentes en paralelo: ISP, ASN, abuso, VPN/proxy/Tor, valoración del requerimiento y ficha para atestado.'),
+      ownTool('rastro-ip','Siete fuentes en paralelo: ISP, ASN, abuso, VPN/proxy/Tor, qué datos pedir al operador y ficha resumen para el informe.'),
       ownTool('rastro-web','Correlación de infraestructura, dominios y certificados asociados a la IP.'),
       ext('AbuseIPDB', `https://www.abuseipdb.com/check/${q}`, 'Reportes de abuso asociados a esta IP.', '#a93434'),
       ext('VirusTotal', `https://www.virustotal.com/gui/ip-address/${q}`, 'Reputación y análisis de amenazas de la IP.', '#a93434'),
@@ -1207,8 +1214,8 @@ const SECTIONS = [
   id:'s09',num:'09',title:'Dominios e IPs',color:'#1976c5',
   subs:[
     {label:'⭐ RASTRO (propia)',links:[
-      {name:'RASTRO · DOMAIN',url:'https://github.com/S3GAD3/rastro-domain-extension/releases',desc:'Extensión (v0.3): RDAP del registro y del registrador, DNS, certificados (crt.sh), histórico Wayback y alojamiento de un dominio, con alertas de phishing y ficha para atestado.',tags:['rastro','dominio','extensión']},
-      {name:'RASTRO · IP',url:'https://github.com/S3GAD3/rastro-ip-extension/releases',desc:'Extensión (v0.4): siete fuentes en paralelo para una IP (ISP, ASN, abuso, VPN/proxy/Tor, red móvil/CGNAT), valoración del requerimiento al operador y ficha para atestado lista para pegar.',tags:['rastro','ip','extensión']},
+      {name:'RASTRO · DOMAIN',url:'https://github.com/S3GAD3/rastro-domain-extension/releases',desc:'Extensión (v0.3): RDAP del registro y del registrador, DNS, certificados (crt.sh), histórico Wayback y alojamiento de un dominio, con alertas de phishing y ficha resumen para el informe.',tags:['rastro','dominio','extensión']},
+      {name:'RASTRO · IP',url:'https://github.com/S3GAD3/rastro-ip-extension/releases',desc:'Extensión (v0.4): siete fuentes en paralelo para una IP (ISP, ASN, abuso, VPN/proxy/Tor, red móvil/CGNAT), orientación sobre qué datos solicitar al operador y ficha resumen lista para pegar en un informe.',tags:['rastro','ip','extensión']},
       {name:'RASTRO · WEB',url:'https://s3gad3.github.io/rastro-web/',desc:'WHOIS/RDAP, DNS, Certificate Transparency, Wayback Machine y grafo de relaciones de dominios, IPs y URLs.',tags:['rastro','dominio','ip']},
     ]},
     {label:'WHOIS e Histórico',links:[
@@ -1263,7 +1270,7 @@ const SECTIONS = [
       {name:'IPAddress.my',url:'https://www.ipaddress.my',desc:'Información básica de geolocalización de cualquier dirección IP.',tags:['IP','geolocalización','básico']},
       {name:'MaxMind Demo',url:'https://www.maxmind.com/en/geoip-web-services-demo',desc:'Demo del servicio GeoIP de MaxMind, referencia en geolocalización de IPs.',tags:['MaxMind','GeoIP','referencia']},
       {name:'IP-Tracker',url:'https://www.ip-tracker.org',desc:'Rastreo y geolocalización de IPs con mapa interactivo.',tags:['tracking','mapa','geolocalización']},
-      {name:'Cual es mi IP',url:'https://www.cual-es-mi-ip.net/geolocalizar-ip-mapa',desc:'Geolocaliza cualquier IP en un mapa. Útil para verificar ubicaciones de sospechosos.',tags:['geolocalización','mapa','españa']},
+      {name:'Cual es mi IP',url:'https://www.cual-es-mi-ip.net/geolocalizar-ip-mapa',desc:'Geolocaliza cualquier IP en un mapa. Útil para contextualizar la ubicación aproximada de una IP.',tags:['geolocalización','mapa','españa']},
       {name:'WiGLE',url:'https://wigle.net',desc:'Base de datos de redes WiFi con geolocalización. Útil para rastrear dispositivos por MAC.',tags:['WiFi','MAC','geolocalización']},
     ]},
     {label:'Canary Tokens y Captura IP',links:[
@@ -1486,11 +1493,11 @@ const SECTIONS = [
       {name:'RASTRO · CONTACT',url:'https://github.com/S3GAD3/rastro-contact-extension/releases',browser:'chrome',icon:'📇',desc:'Extrae, normaliza y analiza históricamente datos de contacto de una web: emails, teléfonos y redes, incluidos formatos ofuscados.',tags:['rastro','contacto','wayback']},
       {name:'RASTRO · PAYINT',url:'https://github.com/S3GAD3/rastro-payint-extension/releases',browser:'chrome',icon:'💸',desc:'Analiza pasarelas de pago y checkouts: proveedor, IDs de comerciante, descriptores bancarios e identificadores de transacción. Exporta con verificación SHA-256.',tags:['rastro','pagos','financiero']},
       {name:'RASTRO · CAPTURE',url:'https://github.com/S3GAD3/rastro-capture-extension/releases',browser:'chrome',icon:'📸',desc:'Documenta y preserva contenido de redes sociales y webs: capturas MHTML/JSON, grabación de vídeo y descarga masiva de medios en un paquete verificable.',tags:['rastro','captura','preservación']},
-      {name:'RASTRO · DOMAIN',url:'https://github.com/S3GAD3/rastro-domain-extension/releases',browser:'chrome',icon:'🌐',desc:'v0.3 · Investiga dominios, URLs y correos: RDAP, DNS, certificados, Wayback y alojamiento, alertas de phishing y ficha para atestado. Exporta con SHA-256.',tags:['rastro','dominio','whois','dns']},
+      {name:'RASTRO · DOMAIN',url:'https://github.com/S3GAD3/rastro-domain-extension/releases',browser:'chrome',icon:'🌐',desc:'v0.3 · Investiga dominios, URLs y correos: RDAP, DNS, certificados, Wayback y alojamiento, alertas de phishing y ficha resumen para el informe. Exporta con SHA-256.',tags:['rastro','dominio','whois','dns']},
       {name:'RASTRO · IG-RELATIONS',url:'https://github.com/S3GAD3/rastro-ig-relations/releases',browser:'chrome',icon:'🔗',desc:'Captura seguidores y seguidos de perfiles de Instagram mientras desplazas la lista, cruza varios objetivos y detecta recíprocos y comunes en un grafo. Exporta paquete de evidencias con SHA-256.',tags:['rastro','instagram','seguidores','grafo']},
       {name:'RASTRO · X-RELATIONS',url:'https://github.com/S3GAD3/rastro-x-relations/releases',browser:'chrome',icon:'✖️',desc:'Captura seguidores y seguidos de cuentas de X mientras desplazas la lista, cruza varios objetivos y detecta recíprocos y comunes en un grafo. Exporta paquete de evidencias con SHA-256.',tags:['rastro','x','twitter','seguidores','grafo']},
       {name:'RASTRO · SOCIAL ID',url:'https://github.com/S3GAD3/rastro-social-id-extension/releases',browser:'chrome',icon:'🆔',desc:'ID numérico de perfiles de Instagram, TikTok y X y conversión inversa ID → username (Instagram y X). Lotes, fecha de creación desde el ID, historial JSON/CSV e informe HTML/TXT con hash SHA-256. Chrome/Edge.',tags:['rastro','socmint','ID','instagram','tiktok','x']},
-      {name:'RASTRO · IP',url:'https://github.com/S3GAD3/rastro-ip-extension/releases',browser:'chrome',icon:'🛰️',desc:'v0.4 · Investiga IPv4/IPv6 con siete fuentes sin claves API: ISP, ASN, abuso, VPN/proxy/Tor y centro de datos. Ficha para atestado (PNG/PDF) y exportación con SHA-256.',tags:['rastro','ip','red']},
+      {name:'RASTRO · IP',url:'https://github.com/S3GAD3/rastro-ip-extension/releases',browser:'chrome',icon:'🛰️',desc:'v0.4 · Investiga IPv4/IPv6 con siete fuentes sin claves API: ISP, ASN, abuso, VPN/proxy/Tor y centro de datos. Ficha resumen para el informe (PNG/PDF) y exportación con SHA-256.',tags:['rastro','ip','red']},
     ]},
     {label:'Chrome / Chromium',links:[
       {name:'Instant Data Scraper',url:'https://chromewebstore.google.com/detail/instant-data-scraper/ofaokhiedipichpaobibbnahnkdoiiah',browser:'chrome',icon:'📊',desc:'Extrae datos de cualquier tabla o lista de una página web a Excel o CSV con un clic.',tags:['scraping','datos','Excel']},
@@ -1517,18 +1524,24 @@ const SECTIONS = [
   isTraining:true,
   subs:[
     {label:'⭐ RASTRO Academia (propia)',links:[
-      {name:'RASTRO · Academia OSINT',url:'https://s3gad3.github.io/rastro-academia-osint/',type:'course',desc:'Academia gratuita en español de OSINT y ciberinteligencia: 6 niveles conectados con lecciones cortas, exámenes, 13 juegos de entrenamiento con casos ficticios, rangos, insignias, glosario del investigador y código ético. El progreso se guarda en el navegador.',tags:['rastro','español','formación','gamificada']},
+      {name:'RASTRO · Academia OSINT',url:'https://s3gad3.github.io/rastro-academia-osint/',type:'course',desc:'Academia gratuita en español de OSINT y ciberinteligencia: 8 niveles con lecciones cortas, exámenes, 22 prácticas de entrenamiento con casos ficticios, rangos, insignias, glosario del investigador y código ético. El progreso se guarda en el navegador.',tags:['rastro','español','formación','gamificada']},
     ]},
     {label:'Canales de YouTube',links:[
-      {name:'Bellingcat',url:'https://www.youtube.com/@bellingcat',type:'yt',desc:'Investigaciones reales y tutoriales de herramientas abiertas: geolocalización, verificación y SOCMINT. Incluye los directos «Open Source Challenges».',tags:['inglés','investigaciones','geolocalización']},
-      {name:'Benjamin Strick',url:'https://www.youtube.com/c/Bendobrown',type:'yt',desc:'Serie «Let\'s Geolocate» y otros vídeos de geolocalización e investigación con fuentes abiertas, paso a paso.',tags:['inglés','geolocalización','práctico']},
+      {name:'Bellingcat',url:'https://www.youtube.com/@bellingcatofficial',type:'yt',desc:'Investigaciones reales y tutoriales de herramientas abiertas: geolocalización, verificación y SOCMINT. Incluye los directos «Open Source Challenges».',tags:['inglés','investigaciones','geolocalización']},
+      {name:'Benjamin Strick (Bendobrown)',url:'https://www.youtube.com/c/Bendobrown',type:'yt',desc:'Serie «Let\'s Geolocate» y otros vídeos de geolocalización e investigación con fuentes abiertas, paso a paso.',tags:['inglés','geolocalización','práctico']},
       {name:'The OSINT Curious Project (archivo)',url:'https://www.youtube.com/channel/UCjzceWf-OT3ImIKztzGkipA',type:'yt',desc:'Archivo de webcasts, «10 Minute Tips» y directos sobre técnicas y herramientas OSINT. El proyecto cerró en marzo de 2023, pero los vídeos siguen disponibles.',tags:['inglés','archivo','referencia']},
     ]},
     {label:'Vídeos recomendados',links:[
-      {name:'Vídeo OSINT básico',url:'https://youtu.be/rm-SKJcgOPw',type:'yt',desc:'Vídeo introductorio sobre técnicas y herramientas OSINT básicas para investigadores.',tags:['básico','introducción','youtube']},
-      {name:'Vídeo técnicas OSINT',url:'https://youtu.be/BIh6UqnCFXQ',type:'yt',desc:'Vídeo sobre técnicas avanzadas de investigación OSINT.',tags:['técnicas','avanzado','youtube']},
-      {name:'Vídeo herramientas OSINT',url:'https://youtu.be/0mmsShIqMIk',type:'yt',desc:'Demostración práctica de herramientas OSINT esenciales para investigadores.',tags:['herramientas','práctico','youtube']},
-      {name:'Vídeo live OSINT',url:'https://www.youtube.com/live/I-AdksyviPM',type:'yt',desc:'Sesión en directo de investigación OSINT con demostración de técnicas y herramientas.',tags:['live','directo','youtube']},
+      {name:'SANS: How to Investigate Phishing Campaigns',url:'https://youtu.be/0mmsShIqMIk',type:'yt',desc:'En inglés, 17 min. Investigación de campañas de phishing con VirusTotal, urlscan y Shodan.',tags:['inglés','phishing','17 min']},
+      {name:'De la Imagen a la Realidad: geolocalización OSINT en Google Maps',url:'https://www.youtube.com/watch?v=S2CJoars-wU',type:'yt',desc:'Manuel Travezaño. En español, 39 min. Geolocalización de imágenes con Google Maps.',tags:['español','geolocalización','39 min']},
+      {name:'OSINT y SOCMINT: investigar personas y organizaciones en fuentes abiertas',url:'https://www.youtube.com/watch?v=6aKwPhtXG7w',type:'yt',desc:'LISA Institute. En español, 1 h. Investigación de personas y organizaciones en fuentes abiertas y redes sociales.',tags:['español','SOCMINT','1 h']},
+      {name:'Ejercicio OSINT 001: solución paso a paso',url:'https://www.youtube.com/watch?v=IrIFm5q33G4',type:'yt',desc:'Gralhix (Sofia Santos). En inglés, 14 min. Resolución comentada de un ejercicio práctico OSINT.',tags:['inglés','ejercicio','14 min']},
+      {name:'Start Your Geolocation Search With Ease',url:'https://www.youtube.com/watch?v=FiiRpaayqag',type:'yt',desc:'Bellingcat. En inglés, 7 min. Cómo empezar una búsqueda de geolocalización.',tags:['inglés','geolocalización','7 min']},
+      {name:'How to Archive the Web: Auto Archiver',url:'https://www.youtube.com/watch?v=cUV8cj5RcVo',type:'yt',desc:'Bellingcat. En inglés, 7 min. Archivar y preservar evidencia web con Auto Archiver.',tags:['inglés','archivo','7 min']},
+    ]},
+    {label:'Ponencias en español',links:[
+      {name:'IntelCon: OSINT y Plan Nacional de Numeración Telefónica (Martín Vigo)',url:'https://youtu.be/rm-SKJcgOPw',type:'yt',desc:'Ponencia en español, 1 h 10 min, sobre numeración telefónica aplicada a la investigación OSINT.',tags:['español','teléfonos','1 h 10 min']},
+      {name:'IntelCon: Fraude, anonimización y trazabilidad del Bitcoin',url:'https://youtu.be/BIh6UqnCFXQ',type:'yt',desc:'Ponencia en español, 49 min, sobre fraude, anonimización y trazabilidad de Bitcoin.',tags:['español','bitcoin','49 min']},
     ]},
     {label:'Guías y Directorios',links:[
       {name:'Bellingcat Online Investigation Toolkit',url:'https://docs.google.com/spreadsheets/d/18rtqh8EG2q1xBo2cLNyhIDuK9jrPGwYr9DI2UncoqJQ',type:'doc',desc:'Hoja con más de 500 herramientas OSINT organizadas por categoría. La referencia del sector.',tags:['directorio','500+ herramientas','referencia']},
@@ -1570,15 +1583,35 @@ const SECTIONS = [
 // ═══════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════
+// Recuentos calculados desde los datos (no escribir cifras a mano).
+// - total: entradas en categorías (un recurso puede estar en varias).
+// - únicos: URLs distintas del catálogo + herramientas del Kit RASTRO que no estén ya en él.
+const normUrl = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./,'').toLowerCase() + x.pathname.replace(/\/+$/,'') + x.search; } catch(e) { return u; } };
 let total = 0;
+const uniqueUrls = new Set();
 SECTIONS.forEach(s => {
   s.subs.forEach(sub => {
-    if (!sub.isDorks && sub.links) total += sub.links.length;
+    if (!sub.isDorks && sub.links) {
+      total += sub.links.length;
+      sub.links.forEach(l => uniqueUrls.add(normUrl(l.url)));
+    }
   });
 });
-document.getElementById('totalCount').textContent = total;
-document.getElementById('statTotal').textContent = total + RASTRO_TOOLS.length;
+const catalogUnique = uniqueUrls.size;
+const kitOutside = RASTRO_TOOLS.filter(t => {
+  const keys = [t.url, t.repo, t.repo && (t.repo + '/releases')].filter(Boolean).map(normUrl);
+  return !keys.some(k => uniqueUrls.has(k));
+});
+kitOutside.forEach(t => uniqueUrls.add(normUrl(t.url || (t.repo + '/releases'))));
+const uniqueTotal = uniqueUrls.size;
+document.getElementById('totalCount').textContent = uniqueTotal;
+document.getElementById('statTotal').textContent = uniqueTotal;
 document.getElementById('statSections').textContent = SECTIONS.length;
+if (total !== catalogUnique || kitOutside.length) {
+  let note = 'El catálogo suma ' + total + ' fichas porque algunos recursos aparecen en varias categorías (' + catalogUnique + ' enlaces únicos)';
+  if (kitOutside.length) note += ', más ' + kitOutside.length + (kitOutside.length === 1 ? ' herramienta' : ' herramientas') + ' del Kit no incluida' + (kitOutside.length === 1 ? '' : 's') + ' en categorías';
+  document.getElementById('statNote').textContent = note + '.';
+}
 
 const secNav = document.getElementById('secNav');
 SECTIONS.forEach(s => {
