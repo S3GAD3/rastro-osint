@@ -110,6 +110,8 @@ Al escribir un dato en el buscador de la cabecera, el portal reconoce su tipo y 
 
 Si el dato no encaja en ninguno de estos tipos, se trata como texto libre. La detección se hace en el navegador con JavaScript; el dato solo se envía a un servicio externo cuando abres una de las herramientas propuestas.
 
+Además, el buscador del catálogo (sobre las categorías) filtra las fichas por nombre, descripción o categoría, y cada categoría tiene enlace directo para compartir, por ejemplo `#telefonos`.
+
 ---
 
 ## 🔐 Privacidad
@@ -135,7 +137,8 @@ El portal es una página estática alojada en GitHub Pages: no tiene cuenta de u
 ## 🤝 Contribuir y reportar enlaces rotos
 
 - **Enlace roto, recurso obsoleto o propuesta de recurso:** abre un [issue](https://github.com/S3GAD3/rastro-osint/issues) indicando la categoría y el enlace.
-- **Cambios en el portal:** haz un fork, crea una rama y envía un Pull Request. Todo el portal está en `index.html`.
+- **Cambios en el portal:** haz un fork, crea una rama y envía un Pull Request. La interfaz está en `index.html` y el catálogo (herramientas propias y categorías, única fuente de verdad de tarjetas y cifras) en `datos/catalogo.js`.
+- **Comprobación de enlaces:** `node scripts/comprobar-enlaces.mjs` revisa los enlaces únicos del catálogo y genera un informe (OK, redirecciones, no concluyentes y caídos) para revisión manual; una GitHub Action lo ejecuta cada semana y abre un issue si hay caídos. No se publican estados en la web sin revisar.
 
 Se priorizan recursos que aporten valor real al trabajo de investigación, no enlaces que solo aumenten el tamaño del catálogo.
 

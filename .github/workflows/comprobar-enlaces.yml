@@ -1,0 +1,40 @@
+name: Comprobar enlaces del catálogo
+
+# Semanal (lunes 06:00 UTC) y manual. Si hay enlaces caídos,
+# abre o actualiza un único issue con el informe para revisión
+# manual. No modifica el catálogo ni publica estados en la web.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Comprobar enlaces
+        id: check
+        run: |
+          set +e
+          node scripts/comprobar-enlaces.mjs --salida informe-enlaces.md
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - name: Abrir o actualizar issue si hay caídos
+        if: steps.check.outputs.codigo != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITULO="Enlaces del catálogo caídos (revisión manual)"
+          NUM=$(gh issue list --state open --search "in:title $TITULO" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body-file informe-enlaces.md
+          else
+            gh issue create --title "$TITULO" --body-file informe-enlaces.md
+          fi
