@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uso responsable · RASTRO OSINT</title>
+<meta name="description" content="Marco mínimo de uso responsable para la investigación en fuentes abiertas: base legal, minimización, dato que sale a terceros y límites de la documentación.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23071a33'/%3E%3Cpath d='M12 4l7 3v5c0 4.5-3 7.5-7 8.5-4-1-7-4-7-8.5V7z' fill='none' stroke='%235eb1ff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071a33; --navy2:#0b234a; --blue:#125a9c; --sky:#5eb1ff;
+  --bg:#e9edf2; --panel:#ffffff; --soft:#f4f6f8; --text:#172432;
+  --muted:#5d6b78; --border:#b9c4cf; --danger:#a93434;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.7;min-height:100vh;}
+header{background:linear-gradient(165deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-bottom:4px solid var(--blue);padding:26px 28px 30px;}
+.header-inner{max-width:820px;margin:0 auto;}
+.brand{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9fb4cc;}
+.brand a{color:#9fb4cc;text-decoration:none;}
+.brand a:hover{color:#fff;}
+h1{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(30px,5vw,44px);text-transform:uppercase;line-height:1.1;margin-top:10px;}
+h1 .accent{color:var(--sky);}
+.lead{margin-top:12px;color:#c3d3e6;font-size:16px;max-width:700px;}
+main{max-width:820px;margin:0 auto;padding:34px 28px 80px;}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:28px 32px;box-shadow:0 2px 6px rgba(7,26,51,.06);}
+h2{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--navy2);margin:30px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--border);}
+h2:first-child{margin-top:0;}
+p{margin-bottom:12px;}
+ul{margin:0 0 14px 22px;}
+li{margin-bottom:7px;}
+.flag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;white-space:nowrap;vertical-align:middle;}
+.flag-tercero{background:#fdf1dc;border:1px solid #f0dcae;color:#a66b00;}
+.flag-delicado{background:#fdeaea;border:1px solid #f2caca;color:var(--danger);}
+.aviso{background:#fdf3f3;border:1px solid #f2caca;border-left:4px solid var(--danger);border-radius:6px;padding:13px 16px;margin:18px 0;}
+.volver{display:inline-block;margin-top:26px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 20px;border-radius:6px;}
+.volver:hover{background:#1976c5;}
+footer{background:var(--navy);color:#9fb4cc;padding:26px 28px;text-align:center;font-size:13.5px;}
+footer a{color:var(--sky);text-decoration:none;font-weight:600;}
+footer a:hover{text-decoration:underline;}
+.footer-updated{margin-top:6px;font-size:12px;color:#7f95ad;}
+@media(max-width:760px){ main{padding:24px 16px 60px;} .card{padding:22px 20px;} header{padding:22px 16px 26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand"><a href="index.html">RASTRO OSINT · S3GAD3</a></div>
+    <h1>Uso <span class="accent">responsable</span></h1>
+    <p class="lead">RASTRO reúne herramientas de investigación en fuentes abiertas y un catálogo de recursos externos. Que una información sea accesible en abierto no significa que cualquier uso sea válido. Esta página resume el marco mínimo que todo investigador debería aplicar antes de consultar, guardar o compartir datos sobre personas.</p>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Base legal</h2>
+    <p>Tratar datos personales —también los obtenidos de fuentes públicas— está sujeto al Reglamento General de Protección de Datos (RGPD) y, en España, a la LOPDGDD. Necesitas una base de legitimación para cada tratamiento: interés legítimo ponderado, obligación legal, consentimiento u otra de las previstas en el artículo 6 del RGPD. Algunos colectivos profesionales tienen además su régimen propio (por ejemplo, las fuerzas de seguridad se rigen también por la Ley Orgánica 7/2021 en materia de protección de datos con fines de prevención e investigación de infracciones penales); si es tu caso, tu marco es ese, y esta página no lo sustituye. Esto no es asesoramiento jurídico.</p>
+
+    <h2>Principios prácticos</h2>
+    <ul>
+      <li><b>Finalidad concreta.</b> Define qué quieres averiguar y por qué antes de buscar. La curiosidad no es una finalidad.</li>
+      <li><b>Minimización.</b> Consulta y guarda solo los datos necesarios para esa finalidad. Si un dato no aporta, no lo recojas ni lo conserves.</li>
+      <li><b>Exactitud y contraste.</b> Los datos abiertos contienen errores, homónimos y contenido manipulado. Contrasta antes de concluir y distingue en tus notas entre dato verificado, dato de tercero e inferencia.</li>
+      <li><b>Retención limitada.</b> Borra lo que ya no necesites. Un cuaderno de investigación no es un archivo permanente de personas.</li>
+      <li><b>Seguridad.</b> Protege tus notas y exportaciones como protegerías el dato original: cifrado, acceso limitado y copias controladas.</li>
+    </ul>
+
+    <h2>El dato que sale a terceros</h2>
+    <p>Muchos recursos del catálogo son servicios ajenos. Cuando introduces un correo, un teléfono, un usuario, una foto o un IBAN en uno de ellos, ese dato sale de tu equipo: el servicio puede registrarlo, asociarlo a tu cuenta o IP, compartirlo con su comunidad o alertar a la persona consultada. Las tarjetas marcadas <span class="flag flag-tercero">El dato sale a un tercero</span> y <span class="flag flag-delicado">Uso delicado</span> señalan esos casos. Reglas básicas:</p>
+    <ul>
+      <li>No introduzcas en terceros datos que no puedas compartir con ese servicio, ni identificadores que revelen el objeto de una investigación sensible.</li>
+      <li>Valora si la consulta puede alertar al objetivo (visores de perfil, escaneos de URL, flujos de recuperación de cuenta) antes de hacerla.</li>
+      <li>Las herramientas propias del Kit RASTRO trabajan en tu navegador; cuando una consulta opcional sale a un servicio externo, la propia herramienta lo indica.</li>
+    </ul>
+
+    <h2>Límites de la documentación</h2>
+    <p>Las herramientas del Kit permiten exportar informes y calcular hashes de los archivos generados. Un hash propio acredita que un archivo no ha cambiado desde que lo calculaste; no es una cadena de custodia, no es fe pública y no convierte una captura en prueba por sí solo. Si tu trabajo puede acabar ante un órgano judicial o administrativo, documenta origen, fecha y método, y sigue el procedimiento que aplique a tu ámbito.</p>
+
+    <h2>Recursos de uso delicado</h2>
+    <div class="aviso">Una parte del catálogo (filtraciones, bots de identificación, generación de identidades de cobertura, reconocimiento facial, capturas de IP) exige especial cuidado: úsala solo con base legal clara y, cuando tu marco profesional lo requiera, con autorización previa. Que un recurso esté enlazado aquí no significa que su uso sea adecuado en tu caso concreto.</div>
+    <p>Los recursos más sensibles están agrupados en la sección <b>«Uso con autorización»</b> del catálogo, y abrir cualquier tarjeta marcada <span class="flag flag-delicado">Uso delicado</span> pide confirmación previa con el motivo concreto del riesgo.</p>
+
+    <a class="volver" href="index.html">← Volver al catálogo</a>
+  </div>
+</main>
+
+<footer>
+  Mantenido por <a href="https://github.com/S3GAD3" target="_blank" rel="noopener">S3GAD3</a> · Investigación OSINT y ciberinteligencia · Úsese conforme al marco legal vigente.
+  <div class="footer-updated">Última actualización: diciembre de 2026</div>
+</footer>
+</body>
+</html>

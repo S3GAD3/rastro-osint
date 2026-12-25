@@ -17,7 +17,7 @@ RASTRO OSINT es un proyecto público y de código abierto para la investigación
 
 El objetivo no es acumular enlaces, sino ofrecer un punto de partida ordenado para investigar, contrastar y documentar.
 
-A diciembre de 2026, el catálogo suma **356 fichas en 18 categorías**, que corresponden a **333 enlaces únicos** porque algunos recursos aparecen en varias categorías. Con las herramientas del Kit que no figuran en ninguna categoría, el portal reúne **335 recursos únicos**. Estas cifras se calculan en la propia página a partir de los datos y cambian a medida que crece el catálogo.
+A diciembre de 2026, el catálogo suma **353 fichas en 18 categorías**, que corresponden a **330 enlaces únicos** porque algunos recursos aparecen en varias categorías. Con las herramientas del Kit que no figuran en ninguna categoría, el portal reúne **332 recursos únicos**. Estas cifras se calculan en la propia página a partir de los datos y cambian a medida que crece el catálogo.
 
 ---
 
@@ -36,13 +36,15 @@ A diciembre de 2026, el catálogo suma **356 fichas en 18 categorías**, que cor
 11. Empresas
 12. Investigación Financiera · FININT
 13. Criptomonedas
-14. Sockpuppets
-15. Visualización y Análisis
-16. Extensiones de Navegador
-17. Formación OSINT
-18. Vehículos y Transporte
+14. Visualización y Análisis
+15. Extensiones de Navegador
+16. Formación OSINT
+17. Vehículos y Transporte
+18. Uso con autorización (recursos de uso delicado: bots de identificación, filtraciones y contraseñas, identidades de cobertura)
 
 Varias categorías incluyen además generadores de búsquedas avanzadas (*dorks*) que se rellenan con el dato investigado.
+
+Las tarjetas externas llevan etiquetas de acceso (registro, pago o API) y de aviso («El dato sale a un tercero» o «Uso delicado»); abrir una de uso delicado pide confirmación previa. El marco mínimo está en la página [Uso responsable](https://s3gad3.github.io/rastro-osint/uso-responsable.html).
 
 ---
 
