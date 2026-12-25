@@ -624,7 +624,7 @@ renderRastroGrid();
 // SMART SEARCH / DETECCIÓN DE TIPO DE DATO
 // ═══════════════════════════════════════════════════════════
 const enc = v => encodeURIComponent(v);
-const TYPE_LABELS = {email:'CORREO ELECTRÓNICO',phone:'TELÉFONO',ip:'DIRECCIÓN IP',url:'URL',domain:'DOMINIO',username:'NOMBRE DE USUARIO',texto:'TEXTO / NOMBRE'};
+const TYPE_LABELS = {email:'CORREO ELECTRÓNICO',phone:'TELÉFONO',ip:'DIRECCIÓN IP',url:'URL',domain:'DOMINIO',username:'NOMBRE DE USUARIO',plate:'MATRÍCULA',texto:'TEXTO / NOMBRE'};
 
 function detectType(raw){
   const v = (raw||'').trim();
