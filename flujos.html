@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flujos guiados · RASTRO OSINT</title>
-<meta name="description" content="Flujos de investigación en fuentes abiertas paso a paso: qué preservar primero, en qué orden consultar, qué no está en fuentes abiertas y errores típicos. Flujos: estafa online, phishing, estafa bancaria e hijo en apuros.">
+<meta name="description" content="Flujos de investigación en fuentes abiertas paso a paso: qué preservar primero, en qué orden consultar, qué no está en fuentes abiertas y errores típicos. Flujos: estafa online, phishing, estafa bancaria, hijo en apuros, estafa del CEO, compraventa y entradas y falsa inversión (pig butchering).">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>:root{--navy:#071a33;--navy2:#0b234a;--blue:#125a9c;--sky:#5eb1ff;--bg:#e9edf2;--panel:#fff;--text:#172432;--muted:#5d6b78;--border:#b9c4cf}*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.7}header{background:linear-gradient(165deg,var(--navy),var(--navy2));color:#fff;border-bottom:4px solid var(--blue);padding:26px 28px 30px}.header-inner,main{max-width:980px;margin:0 auto}.brand{font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase}.brand a{color:#9fb4cc;text-decoration:none}h1{font-family:Oswald,sans-serif;font-size:clamp(30px,5vw,44px);text-transform:uppercase;line-height:1.1;margin-top:10px}h1 .accent{color:var(--sky)}.lead{margin-top:12px;color:#c3d3e6;max-width:760px}main{padding:34px 28px 80px}.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:28px 32px;box-shadow:0 2px 6px rgba(7,26,51,.06);margin-bottom:24px}h2{font-family:Oswald,sans-serif;font-size:19px;text-transform:uppercase;color:var(--navy2);margin:30px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--border)}h2:first-child{margin-top:0}h3{font-size:16px;color:var(--navy2);margin:20px 0 8px}p{margin-bottom:12px}ol,ul{margin:0 0 14px 22px}li{margin-bottom:7px}a{color:var(--blue);font-weight:600}code{background:#eef3f8;padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-all}.aviso{background:#fdf6e3;border:1px solid #f0dcae;border-left:4px solid #d9a400;border-radius:6px;padding:13px 16px;margin:18px 0}.paso{display:flex;gap:16px;margin:22px 0}.num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:Oswald,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}.paso>div{flex:1;min-width:0}.indice{list-style:none;margin:0}.indice li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 4px;border-bottom:1px solid var(--border);margin:0}.tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.tag.ok{color:#1f7a4d}.volver{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:6px}footer{background:var(--navy);color:#9fb4cc;padding:26px 28px;text-align:center;font-size:13.5px}footer a{color:var(--sky);text-decoration:none;font-weight:600}@media(max-width:760px){main{padding:24px 16px 60px}.card{padding:22px 20px}header{padding:22px 16px 26px}}</style></head>
 <body><header><div class="header-inner"><div class="brand"><a href="index.html">RASTRO OSINT · S3GAD3</a></div><h1>Flujos <span class="accent">guiados</span></h1><p class="lead">El catálogo ordena las herramientas por tipo de dato. Estos flujos las ordenan por caso: qué preservar primero, en qué orden consultar, qué no vas a encontrar en fuentes abiertas y qué errores evitar. Pensados para investigación en fuentes abiertas con base legal; lee antes el marco de <a href="uso-responsable.html" style="color:var(--sky)">uso responsable</a>.</p></div></header>
@@ -14,9 +14,9 @@
 <li><a href="#estafa-bancaria">Estafa bancaria</a><span class="tag ok">Disponible</span></li>
 <li><a href="#phishing">Phishing</a><span class="tag ok">Disponible</span></li>
 <li><a href="#hijo-en-apuros">Hijo en apuros</a><span class="tag ok">Disponible</span></li>
-<li><span>Estafa del CEO</span><span class="tag">En preparación</span></li>
-<li><span>Compraventa y entradas</span><span class="tag">En preparación</span></li>
-<li><span>Falsa inversión (pig butchering)</span><span class="tag">En preparación</span></li>
+<li><a href="#estafa-ceo">Estafa del CEO</a><span class="tag ok">Disponible</span></li>
+<li><a href="#compraventa-entradas">Compraventa y entradas</a><span class="tag ok">Disponible</span></li>
+<li><a href="#falsa-inversion">Falsa inversión (pig butchering)</a><span class="tag ok">Disponible</span></li>
 </ul>
 <h3>Delitos contra las personas</h3>
 <ul class="indice">
@@ -237,6 +237,155 @@
 <h3>Cierre: el informe</h3>
 <p>Cronología, número y foto preservados, verificación realizada, pago si lo hubo y respuesta del banco, consultas con fecha y resultado, y qué queda para la vía legal. Comparte el guion con tu familia: la siguiente víctima suele ser del mismo entorno.</p>
 <div class="aviso"><b>Alcance:</b> este flujo ordena la verificación y el trabajo de fuentes abiertas; no garantiza la recuperación del dinero.</div>
+</div></div>
+</div>
+<div class="card" id="estafa-ceo">
+<h2>Flujo 5 · Estafa del CEO</h2>
+<p>Correo o llamada que suplanta a un directivo —o a un proveedor habitual— para ordenar una transferencia urgente y confidencial, o para cambiar la cuenta de cobro de facturas reales. El daño es empresarial y el reloj corre: primero se preserva y se verifica por otro canal; la transferencia no sale hasta verificar.</p>
+<div class="paso"><div class="num">1</div><div>
+<h3>Preserva el correo con cabeceras y no ejecutes la orden</h3>
+<ul>
+<li>Conserva el <b>correo original con cabeceras completas</b> (archivo .eml o equivalente) para analizarlo con <a href="https://s3gad3.github.io/rastro-header/">RASTRO HEADER</a>; una captura o un reenvío pierden el origen real. Si fue llamada o mensajería, anota número, hora y duración y conserva los mensajes.</li>
+<li>Guarda la cadena completa: la factura o el hilo legítimo previo si lo hay, la cuenta destino que indican y cualquier documento adjunto, sin abrir adjuntos fuera de un entorno aislado.</li>
+<li>Reconstruye la cronología: quién recibió la orden, quién la tramitó, qué se pagó o se estuvo a punto de pagar y cuándo se detectó.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">2</div><div>
+<h3>Inventaría los identificadores</h3>
+<p>Dominio remitente carácter a carácter frente al legítimo, dirección de respuesta si difiere, IBAN destino, importe y concepto, nombre y cargo suplantados, proveedor afectado si es cambio de cuenta. Valida IBAN y dominio en el <a href="index.html">pivote del portal</a> antes de consultar.</p>
+</div></div>
+<div class="paso"><div class="num">3</div><div>
+<h3>Consulta en este orden</h3>
+<ol>
+<li><b>Verificación por canal alternativo, antes de pagar.</b> Llama al directivo o al proveedor por el número habitual de la agenda interna, nunca por el que trae el mensaje. Toda orden urgente y secreta que impida verificar es, por definición, sospechosa: la confidencialidad no puede saltarse el procedimiento de pagos.</li>
+<li><b>El mensaje.</b> Cabeceras con <a href="https://s3gad3.github.io/rastro-header/">RASTRO HEADER</a>: origen real, SPF/DKIM/DMARC y si el dominio es parecido al legítimo (una letra, un guion, otra extensión). Categoría <a href="index.html#correos-electronicos">Correos Electrónicos</a>.</li>
+<li><b>El dominio.</b> Con RASTRO DOMAIN y la categoría <a href="index.html#dominios-e-ips">Dominios e IPs</a>: fecha de registro, registrador y certificado. Un dominio gemelo registrado hace días es el patrón clásico; repórtalo al registrador tras preservar.</li>
+<li><b>El dinero.</b> IBAN destino en <a href="https://s3gad3.github.io/rastro-finint/">RASTRO FININT</a> (entidad y país) y aviso inmediato a tu banco para intentar la retrocesión si ya se pagó, sin que nadie pueda prometértela. Categoría <a href="index.html#investigacion-financiera-finint">Investigación Financiera</a>.</li>
+<li><b>La empresa suplantada.</b> Contrasta datos del proveedor en <a href="https://s3gad3.github.io/rastro-company/">RASTRO COMPANY</a> y categoría <a href="index.html#empresas">Empresas</a>; busca el dominio gemelo y el IBAN parcial entre comillas en <a href="index.html#buscadores-y-plataformas">Buscadores y Plataformas</a>: la misma infraestructura suele atacar a varias empresas del sector.</li>
+</ol>
+</div></div>
+<div class="paso"><div class="num">4</div><div>
+<h3>Lo que NO está en fuentes abiertas</h3>
+<ul>
+<li>Quién registró el dominio gemelo ni quién es el titular de la cuenta destino: registrador y banco lo tienen y se obtiene por la vía legal prevista.</li>
+<li>Si el buzón legítimo está comprometido o solo suplantado: eso lo determina el análisis interno de sistemas, no una consulta OSINT.</li>
+<li>La recuperación garantizada de la transferencia: depende del tiempo y de que el fondo siga en destino.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">5</div><div>
+<h3>Errores típicos</h3>
+<ul>
+<li><b>Obedecer por urgencia y secreto</b>: son las dos palancas del guion. Ninguna operación legítima exige saltarse la verificación.</li>
+<li><b>Cambiar la cuenta de un proveedor</b> solo porque lo pide un correo: todo cambio de cuenta se confirma por el canal habitual y queda registrado.</li>
+<li><b>Responder al propio hilo</b> para verificar: respondes al estafador.</li>
+<li><b>Borrar el correo</b> tras detectarlo: pierdes cabeceras y origen.</li>
+<li><b>No revisar pagos anteriores</b>: si el cambio de cuenta coló una vez, puede haber facturas previas desviadas.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">6</div><div>
+<h3>Cierre: el informe</h3>
+<p>Cronología, correo preservado con cabeceras, dominio gemelo y su registro, IBAN destino y respuesta del banco, verificación realizada, consultas con fecha y resultado, y medidas internas adoptadas (doble aprobación, confirmación de cambios de cuenta). Qué queda para la vía legal, declarado.</p>
+<div class="aviso"><b>Alcance:</b> este flujo ordena la verificación y el trabajo de fuentes abiertas; no garantiza la recuperación del dinero.</div>
+</div></div>
+</div>
+
+<div class="card" id="compraventa-entradas">
+<h2>Flujo 6 · Compraventa y entradas</h2>
+<p>Anuncio de segunda mano o de entradas para un concierto o partido: precio atractivo, prisa por cerrar y pago fuera de la plataforma. Cuando el producto no llega o la entrada es falsa, el vendedor desaparece. El anuncio y el perfil son efímeros: se preservan antes de reclamar.</p>
+<div class="paso"><div class="num">1</div><div>
+<h3>Preserva anuncio, perfil y conversación</h3>
+<ul>
+<li>Captura el <b>anuncio completo</b> con <b>RASTRO CAPTURE</b> (URL visible, fecha y hora, informe con huella hash) y el <b>perfil del vendedor</b>: nombre, antigüedad, valoraciones, otros anuncios.</li>
+<li>Exporta o captura la <b>conversación entera</b>, incluidos el precio acordado, el método de pago que propuso y cualquier enlace de pago que te enviara. Conserva los justificantes de Bizum o transferencia.</li>
+<li>Guarda las fotos del anuncio tal cual, sin reenviarlas por aplicaciones que las compriman: la búsqueda inversa funciona mejor con el original.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">2</div><div>
+<h3>Inventaría los identificadores</h3>
+<p>Nombre de usuario y URL del perfil, teléfono, IBAN o número de Bizum, enlaces de pago, textos del anuncio y fotos. Valida teléfono e IBAN en el <a href="index.html">pivote del portal</a> antes de consultar.</p>
+</div></div>
+<div class="paso"><div class="num">3</div><div>
+<h3>Consulta en este orden</h3>
+<ol>
+<li><b>La foto.</b> Búsqueda inversa en <a href="https://s3gad3.github.io/rastro-image/">RASTRO IMAGE</a> y categoría <a href="index.html#imagenes-imint">Imágenes · IMINT</a>: foto robada de otro anuncio, de una tienda o de un banco de imágenes es la señal más rápida. En entradas, busca también la imagen de la entrada: la misma captura se vende a decenas de víctimas.</li>
+<li><b>El perfil y el usuario.</b> Mismo nombre de usuario en otras plataformas: categorías <a href="index.html#nombres-de-usuario">Nombres de Usuario</a> y <a href="index.html#redes-sociales-socmint">Redes Sociales · SOCMINT</a>. Perfil recién creado, sin valoraciones o con valoraciones de cuentas igual de nuevas, y muchos anuncios de productos dispares: patrón de cuenta desechable.</li>
+<li><b>El contacto.</b> Teléfono en <a href="https://s3gad3.github.io/rastro-phone/">RASTRO PHONE</a> y categoría <a href="index.html#telefonos">Teléfonos</a>; busca el número y frases exactas del anuncio entre comillas en <a href="index.html#buscadores-y-plataformas">Buscadores y Plataformas</a>: otras víctimas suelen haberlo publicado.</li>
+<li><b>El patrón de pago.</b> Precio muy por debajo de mercado, prisa, negativa a entrega en mano o a pago dentro de la plataforma, y propuesta de Bizum, transferencia o enlace de pago «de la plataforma» que no es el dominio oficial: cada señal suma. Si te enviaron un enlace de pago, trata su dominio como en el flujo de phishing: no introduzcas datos y analízalo con RASTRO DOMAIN.</li>
+<li><b>El dinero, si pagaste.</b> IBAN en <a href="https://s3gad3.github.io/rastro-finint/">RASTRO FININT</a>, aviso a tu banco para intentar la retrocesión sin promesas, <b>reporte en la plataforma</b> con el paquete preservado (anuncio, perfil, conversación) y denuncia si procede.</li>
+</ol>
+</div></div>
+<div class="paso"><div class="num">4</div><div>
+<h3>Lo que NO está en fuentes abiertas</h3>
+<ul>
+<li>La identidad tras el perfil, el teléfono o la cuenta de cobro: plataforma, operadora y banco la tienen y se obtiene por la vía legal prevista.</li>
+<li>Si la entrada era «válida» hasta que otro la usó primero: la reventa múltiple de la misma entrada solo la aclara el organizador.</li>
+<li>La devolución garantizada: Bizum y transferencia inmediata tienen retrocesión muy limitada; el pago dentro de la plataforma es el que suele tener protección.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">5</div><div>
+<h3>Errores típicos</h3>
+<ul>
+<li><b>Pagar fuera de la plataforma</b> para «ahorrar la comisión»: pierdes la protección de la compra y el rastro interno.</li>
+<li><b>Bizum o transferencia a un desconocido</b> como si fuera pago protegido: no lo es.</li>
+<li><b>Introducir datos en el enlace de pago</b> que te envía el vendedor: es phishing con otro disfraz; el pago legítimo se hace dentro de la aplicación oficial.</li>
+<li><b>Reclamar antes de preservar</b>: el anuncio y el perfil desaparecen en cuanto se siente descubierto.</li>
+<li><b>Comprar entradas por captura de pantalla</b> sin transferencia oficial del organizador: la misma imagen se revende sin límite.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">6</div><div>
+<h3>Cierre: el informe</h3>
+<p>Anuncio y perfil preservados con hash, conversación y cronología, señales detectadas (foto, perfil, patrón de pago), consultas con fecha y resultado, pago y respuesta de banco y plataforma, y qué queda para la vía legal.</p>
+<div class="aviso"><b>Alcance:</b> este flujo ordena la verificación y el trabajo de fuentes abiertas; no garantiza la devolución del importe.</div>
+</div></div>
+</div>
+
+<div class="card" id="falsa-inversion">
+<h2>Flujo 7 · Falsa inversión (pig butchering)</h2>
+<p>Contacto que se gana tu confianza durante semanas —a veces con apariencia de relación personal— y te lleva a una plataforma de inversión falsa: al principio «ganas» y hasta retiras algo, aportas más, y al intentar retirar el grueso te piden tasas, impuestos o depósitos adicionales. La plataforma, las wallets y la conversación son la evidencia; el dinero suele salir en cripto y moverse rápido.</p>
+<div class="paso"><div class="num">1</div><div>
+<h3>Preserva plataforma, wallets y conversación</h3>
+<ul>
+<li>Captura la <b>plataforma</b> con <b>RASTRO CAPTURE</b>: dominio exacto, tu saldo mostrado, historial de operaciones y retiradas, y cualquier documento o «contrato» que te dieran. Guarda el informe con su huella hash.</li>
+<li>Anota todas las <b>wallets</b> destino de tus envíos y los hashes de transacción (txid), importes, fechas y la plataforma legítima desde la que compraste la cripto si la hubo.</li>
+<li>Exporta la <b>conversación completa</b> con quien te captó: perfiles, números, correos y la cronología de la captación. No borres nada aunque dé vergüenza: es la evidencia principal.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">2</div><div>
+<h3>Inventaría los identificadores</h3>
+<p>Dominio de la plataforma, wallets y txid, IBAN si hubo transferencias, teléfono, correo y usuarios del captador, empresa que dijeron ser. Valida wallets e IBAN en el <a href="index.html">pivote del portal</a> antes de consultar.</p>
+</div></div>
+<div class="paso"><div class="num">3</div><div>
+<h3>Consulta en este orden</h3>
+<ol>
+<li><b>La autorización.</b> Busca la entidad en los registros y <b>avisos de entidades no autorizadas de la CNMV</b> y en la categoría <a href="index.html#empresas">Empresas</a> con <a href="https://s3gad3.github.io/rastro-company/">RASTRO COMPANY</a>: si no está autorizada para prestar servicios de inversión en España o figura en la lista de advertencias, la plataforma es falsa aunque parezca profesional. Que una empresa real exista no valida el dominio que te dieron: los clones usan nombres de entidades legítimas.</li>
+<li><b>La plataforma.</b> Dominio con RASTRO DOMAIN y categoría <a href="index.html#dominios-e-ips">Dominios e IPs</a>: registro reciente, registrador y certificado nuevos, y otros dominios gemelos. Documenta la web con <a href="https://s3gad3.github.io/rastro-web/">RASTRO WEB</a>.</li>
+<li><b>El dinero.</b> Wallets en <a href="https://s3gad3.github.io/rastro-finint/">RASTRO FININT</a> y exploradores de la categoría <a href="index.html#criptomonedas">Criptomonedas</a>: sigue los movimientos públicos de tus envíos —consolidación en wallets mayores, paso a mezcladores o a exchanges— y documenta cada salto con su txid. La trazabilidad pública llega hasta donde el rastro entra en un servicio con identificación; a partir de ahí, vía legal.</li>
+<li><b>El captador.</b> Teléfono, correo y usuarios como en el flujo de estafa online: <a href="https://s3gad3.github.io/rastro-phone/">RASTRO PHONE</a>, categorías <a href="index.html#telefonos">Teléfonos</a>, <a href="index.html#nombres-de-usuario">Nombres de Usuario</a> y <a href="index.html#redes-sociales-socmint">Redes Sociales · SOCMINT</a>, e imagen inversa de su foto en <a href="https://s3gad3.github.io/rastro-image/">RASTRO IMAGE</a>: el personaje suele ser una identidad robada.</li>
+<li><b>Lo ya publicado.</b> Busca el dominio y las wallets entre comillas en <a href="index.html#buscadores-y-plataformas">Buscadores y Plataformas</a>: la misma plataforma suele tener más víctimas y avisos previos.</li>
+</ol>
+</div></div>
+<div class="paso"><div class="num">4</div><div>
+<h3>Lo que NO está en fuentes abiertas</h3>
+<ul>
+<li>La identidad tras las wallets, el dominio o el perfil del captador: exchanges, registrador y plataformas la tienen y se obtiene por la vía legal prevista.</li>
+<li>Recuperar la cripto ya movida o mezclada: la trazabilidad documenta el camino, no lo revierte.</li>
+<li>Que el saldo que muestra la plataforma exista: es un número en una web falsa, no un activo.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">5</div><div>
+<h3>Errores típicos</h3>
+<ul>
+<li><b>Pagar tasas, impuestos o «depósitos de verificación» para retirar</b>: es la segunda fase de la estafa; ningún retiro legítimo exige pagar antes por fuera.</li>
+<li><b>Seguir aportando</b> para «recuperar lo perdido» o porque el saldo «sigue subiendo»: cada aportación nueva es pérdida nueva.</li>
+<li><b>Contratar recuperadores</b> que aparecen tras la estafa prometiendo rastrear y devolver los fondos por un pago previo: segunda estafa casi segura.</li>
+<li><b>Compartir pantalla o claves</b> de tu wallet o exchange con el «asesor»: con eso vacían también lo que quede fuera de la plataforma falsa.</li>
+<li><b>Borrar la conversación</b> por vergüenza: sin ella no hay cronología ni captación que documentar.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">6</div><div>
+<h3>Cierre: el informe</h3>
+<p>Cronología de captación y aportaciones, plataforma y dominio documentados, wallets y txid con su trazabilidad pública, comprobación CNMV, consultas con fecha y resultado, preservaciones con hash y qué queda para la vía legal. Declara todos los importes, también los pequeños retiros iniciales: forman parte del guion.</p>
+<div class="aviso"><b>Alcance:</b> este flujo ordena la documentación y el trabajo de fuentes abiertas; no garantiza la recuperación de los fondos.</div>
 </div></div>
 </div>
 <div class="card"><a class="volver" href="index.html">← Volver al portal</a></div>
