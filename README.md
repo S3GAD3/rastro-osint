@@ -90,7 +90,7 @@ Se instalan manualmente en Chrome o Edge en modo desarrollador. Cada repositorio
 
 ## 🎓 Academia OSINT
 
-Formación gratuita en español sobre OSINT y ciberinteligencia, con lecciones cortas, exámenes y práctica con casos ficticios. A diciembre de 2026 tiene **8 niveles, 22 prácticas y 8 rangos**. No requiere registro: el progreso se guarda en el propio navegador.
+Formación gratuita en español sobre OSINT y ciberinteligencia, con lecciones cortas, exámenes y práctica con casos ficticios. A diciembre de 2026 tiene **8 niveles, 29 prácticas y 8 rangos**. No requiere registro: el progreso se guarda en el propio navegador.
 
 👉 https://s3gad3.github.io/rastro-academia-osint/
 

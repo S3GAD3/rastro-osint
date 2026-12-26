@@ -96,7 +96,7 @@
 <div class="paso"><div class="num">1</div><div>
 <h3>Preserva el mensaje y la URL sin hacer clic desde tu equipo principal</h3>
 <ul>
-<li>Guarda el mensaje completo: en correo, el archivo original con <b>cabeceras completas</b> para analizarlo con <a href="https://s3gad3.github.io/rastro-header/">RASTRO HEADER</a>; en SMS o mensajería, captura con remitente, fecha y hora visibles y exporta la conversación si la aplicación lo permite.</li>
+<li>Guarda el mensaje completo: en correo, el archivo original con <b>cabeceras completas</b> para analizarlo con <a href="https://s3gad3.github.io/rastro-header/">RASTRO HEADER</a>; en SMS o mensajería, captura con remitente, fecha y hora visibles y exporta la conversación si la aplicación lo permite. El remitente del SMS también puede estar suplantado (spoofing), incluso mostrar el nombre o el número de la entidad: se preserva como dato, no como prueba de origen.</li>
 <li>Copia la URL como texto, sin abrirla. Si hay que ver la página de destino, hazlo en un entorno aislado y desechable, nunca desde tu equipo principal ni con tus sesiones abiertas; captura con <b>RASTRO CAPTURE</b> y guarda el informe con su huella hash.</li>
 <li>Anota cuándo llegó, a quién, por qué canal y si alguien introdujo datos: eso cambia la urgencia (cambio de contraseñas y aviso a la entidad antes que el análisis).</li>
 </ul>
@@ -147,7 +147,7 @@
 <div class="paso"><div class="num">1</div><div>
 <h3>Preserva y corta el daño</h3>
 <ul>
-<li>Anota y conserva el <b>número o remitente</b> exacto, la hora de cada llamada o mensaje y su duración; captura la pantalla de llamada y guarda los SMS o mensajes sin borrarlos. Si hubo correo, conserva el original con cabeceras para <a href="https://s3gad3.github.io/rastro-header/">RASTRO HEADER</a>.</li>
+<li>Anota y conserva el <b>número o remitente</b> exacto, la hora de cada llamada o mensaje y su duración; captura la pantalla de llamada y guarda los SMS o mensajes sin borrarlos. <b>Ojo con el spoofing:</b> en estas estafas el número mostrado suele estar suplantado, incluso puede aparecer el número oficial del banco; preservar el número sirve como dato, pero no prueba el origen ni la identidad de quien llama. Si hubo correo, conserva el original con cabeceras para <a href="https://s3gad3.github.io/rastro-header/">RASTRO HEADER</a>.</li>
 <li>Reconstruye la <b>cronología</b>: qué te dijeron, qué datos diste, qué códigos compartiste, qué operaciones se hicieron y a qué cuenta destino.</li>
 <li>Si instalaste acceso remoto o diste credenciales, desconecta el equipo de la red, cambia contraseñas desde otro dispositivo y avisa al banco por el número oficial de tu tarjeta o su web tecleada a mano, nunca por el número que te llamó.</li>
 </ul>
@@ -161,7 +161,7 @@
 <ol>
 <li><b>El banco, primero y por canal oficial.</b> Pide el bloqueo de la operativa afectada y la <b>retrocesión o devolución</b> de las transferencias no autorizadas cuanto antes: en transferencias inmediatas el margen es de minutos y <b>nadie puede prometerte recuperarlo</b>. Pide por escrito el resultado de la reclamación y los datos de la operación que puedan darte.</li>
 <li><b>El dinero.</b> IBAN destino en <a href="https://s3gad3.github.io/rastro-finint/">RASTRO FININT</a> (validación local, entidad y país) y categoría <a href="index.html#investigacion-financiera-finint">Investigación Financiera</a>. No pegues el IBAN completo en validadores externos sin necesidad.</li>
-<li><b>El contacto.</b> Número en <a href="https://s3gad3.github.io/rastro-phone/">RASTRO PHONE</a> y categoría <a href="index.html#telefonos">Teléfonos</a>: operadora, país, si es numeración móvil o especial, y si otros lo han reportado como fraude. Recuerda que el número mostrado puede estar falsificado.</li>
+<li><b>El contacto.</b> Número en <a href="https://s3gad3.github.io/rastro-phone/">RASTRO PHONE</a> y categoría <a href="index.html#telefonos">Teléfonos</a>: operadora, país, si es numeración móvil o especial, y si otros lo han reportado como fraude. Recuerda el <b>spoofing</b>: el número mostrado puede estar suplantado, incluso ser el oficial del banco, así que un resultado «limpio» en PHONE no legitima la llamada ni prueba quién estaba detrás.</li>
 <li><b>Lo ya publicado.</b> Busca el número y el IBAN parcial entre comillas en <a href="index.html#buscadores-y-plataformas">Buscadores y Plataformas</a>: la misma cuenta mula y el mismo guion suelen repetirse con más víctimas.</li>
 <li><b>Denuncia.</b> Con cronología, justificantes y respuesta del banco, la vía formal es la denuncia; tu paquete de fuentes abiertas es el anexo que la hace útil.</li>
 </ol>
@@ -179,7 +179,7 @@
 <ul>
 <li><b>Compartir códigos OTP</b> o claves «para cancelar la operación»: ningún banco los pide por teléfono o mensaje.</li>
 <li><b>Instalar acceso remoto</b> o aplicaciones fuera de las tiendas oficiales a petición del llamante.</li>
-<li><b>Llamar al número del mensaje</b> para «verificar»: verificas con el estafador. Usa el número oficial de tu tarjeta.</li>
+<li><b>Creer la llamada porque el número que se ve es el del banco</b> (spoofing) o llamar al número del mensaje para «verificar»: verificas con el estafador. Cuelga y llama tú al número oficial de tu tarjeta o de la web tecleada a mano.</li>
 <li><b>Borrar llamadas y mensajes</b> por vergüenza o prisa: son la evidencia principal.</li>
 <li><b>Tardar en avisar al banco</b> por terminar de «investigar»: cada minuto cuenta para la retrocesión.</li>
 </ul>
@@ -197,7 +197,7 @@
 <div class="paso"><div class="num">1</div><div>
 <h3>Preserva el número y la conversación</h3>
 <ul>
-<li>No borres el chat: captura la conversación completa con el <b>número visible</b>, la foto de perfil y las horas; exporta el chat si la aplicación lo permite y conserva los justificantes de cualquier pago.</li>
+<li>No borres el chat: captura la conversación completa con el <b>número visible</b>, la foto de perfil y las horas; el número se preserva como dato, pero por sí solo no prueba quién escribe (puede ser una línea de un tercero), la identidad se verifica por el canal de siempre; exporta el chat si la aplicación lo permite y conserva los justificantes de cualquier pago.</li>
 <li>Anota la cronología: primer mensaje, qué pidieron, importes, cuenta destino y qué respondiste.</li>
 <li>Guarda la foto de perfil tal cual, sin reenviarla por aplicaciones que la compriman.</li>
 </ul>

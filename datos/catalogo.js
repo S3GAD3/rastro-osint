@@ -5681,7 +5681,7 @@ const RASTRO_CATALOGO = {
        "name": "RASTRO · Academia OSINT",
        "url": "https://s3gad3.github.io/rastro-academia-osint/",
        "type": "course",
-       "desc": "Academia gratuita en español de OSINT y ciberinteligencia: 8 niveles con lecciones cortas, exámenes, 22 prácticas de entrenamiento con casos ficticios, rangos, insignias, glosario del investigador y código ético. El progreso se guarda en el navegador.",
+       "desc": "Academia gratuita en español de OSINT y ciberinteligencia: 8 niveles con lecciones cortas, exámenes, 29 prácticas de entrenamiento con casos ficticios, rangos, insignias, glosario del investigador y código ético. El progreso se guarda en el navegador.",
        "tags": [
         "rastro",
         "español",
