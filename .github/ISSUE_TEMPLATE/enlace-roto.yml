@@ -1,0 +1,23 @@
+name: Enlace roto
+description: Un recurso del catálogo ya no funciona.
+title: "[Enlace roto] "
+labels: ["enlace-roto"]
+body:
+  - type: input
+    id: recurso
+    attributes:
+      label: Recurso
+      description: Nombre de la ficha tal como aparece en el portal.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL que falla
+    validations:
+      required: true
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Qué ocurre
+      description: Error que muestra, redirección a otra cosa, página en venta, etc.

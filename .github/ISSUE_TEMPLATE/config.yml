@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Portal RASTRO OSINT
+    url: https://s3gad3.github.io/rastro-osint/
+    about: Catálogo, herramientas, flujos guiados y Academia.
+  - name: Uso responsable
+    url: https://s3gad3.github.io/rastro-osint/uso-responsable.html
+    about: Marco mínimo de uso antes de consultar datos sobre personas.

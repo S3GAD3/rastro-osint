@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qué es RASTRO · RASTRO OSINT</title>
+<meta name="description" content="Qué es y qué no es RASTRO OSINT: catálogo curado, herramientas propias locales, flujos guiados y Academia gratuita en español.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23071a33'/%3E%3Cpath d='M12 4l7 3v5c0 4.5-3 7.5-7 8.5-4-1-7-4-7-8.5V7z' fill='none' stroke='%235eb1ff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071a33; --navy2:#0b234a; --blue:#125a9c; --sky:#5eb1ff;
+  --bg:#e9edf2; --panel:#ffffff; --soft:#f4f6f8; --text:#172432;
+  --muted:#5d6b78; --border:#b9c4cf; --danger:#a93434;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.7;min-height:100vh;}
+header{background:linear-gradient(165deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-bottom:4px solid var(--blue);padding:26px 28px 30px;}
+.header-inner{max-width:820px;margin:0 auto;}
+.brand{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9fb4cc;}
+.brand a{color:#9fb4cc;text-decoration:none;}
+.brand a:hover{color:#fff;}
+h1{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(30px,5vw,44px);text-transform:uppercase;line-height:1.1;margin-top:10px;}
+h1 .accent{color:var(--sky);}
+.lead{margin-top:12px;color:#c3d3e6;font-size:16px;max-width:700px;}
+main{max-width:820px;margin:0 auto;padding:34px 28px 80px;}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:28px 32px;box-shadow:0 2px 6px rgba(7,26,51,.06);}
+h2{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--navy2);margin:30px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--border);}
+h2:first-child{margin-top:0;}
+p{margin-bottom:12px;}
+ul{margin:0 0 14px 22px;}
+li{margin-bottom:7px;}
+.flag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;white-space:nowrap;vertical-align:middle;}
+.flag-tercero{background:#fdf1dc;border:1px solid #f0dcae;color:#a66b00;}
+.flag-delicado{background:#fdeaea;border:1px solid #f2caca;color:var(--danger);}
+.aviso{background:#fdf3f3;border:1px solid #f2caca;border-left:4px solid var(--danger);border-radius:6px;padding:13px 16px;margin:18px 0;}
+.volver{display:inline-block;margin-top:26px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 20px;border-radius:6px;}
+.volver:hover{background:#1976c5;}
+footer{background:var(--navy);color:#9fb4cc;padding:26px 28px;text-align:center;font-size:13.5px;}
+footer a{color:var(--sky);text-decoration:none;font-weight:600;}
+footer a:hover{text-decoration:underline;}
+.footer-updated{margin-top:6px;font-size:12px;color:#7f95ad;}
+@media(max-width:760px){ main{padding:24px 16px 60px;} .card{padding:22px 20px;} header{padding:22px 16px 26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand"><a href="index.html">RASTRO OSINT · S3GAD3</a></div>
+    <h1>Qué es <span class="accent">RASTRO</span></h1>
+    <p class="lead">Un proyecto abierto y gratuito de investigación en fuentes abiertas en español, pensado para quien investiga casos reales, sobre todo de cibercrimen.</p>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <h2>Qué es</h2>
+    <ul>
+      <li><b>Un catálogo curado</b> de 353 fichas (330 enlaces únicos, 332 recursos únicos) en 18 categorías, con etiquetas de acceso, aviso cuando el dato sale a un tercero y sección de uso con autorización para lo delicado.</li>
+      <li><b>22 herramientas propias</b> —11 aplicaciones web y 11 extensiones de Chrome— que funcionan en tu navegador, sin cuentas ni servidor propio. Instalación manual y verificable con hashes SHA-256.</li>
+      <li><b>Flujos guiados</b> por tipo de caso: estafa online y bancaria, phishing, hijo en apuros, CEO, compraventa, falsa inversión, sextorsión y grooming.</li>
+      <li><b>Una Academia gratuita</b>: 8 niveles, 29 prácticas con casos ficticios interactivos, itinerarios por rol y 8 rangos.</li>
+    </ul>
+    <h2>Qué no es</h2>
+    <ul>
+      <li>No es una herramienta oficial ni está avalada por ningún organismo.</li>
+      <li>No promete cadena de custodia ni validez judicial automática: documentar bien ayuda, pero la valoración corresponde a quien instruye y juzga.</li>
+      <li>No sustituye la vía legal: identificar al titular de una cuenta, un teléfono o una IP exige el cauce formal correspondiente.</li>
+      <li>Los recursos marcados «Uso delicado» exigen autorización y base legal; lee antes el <a href="uso-responsable.html">uso responsable</a>.</li>
+    </ul>
+    <h2>Cómo participar</h2>
+    <p>Si un enlace falla, una ficha está mal o conoces una herramienta que debería estar, abre un issue en el <a href="https://github.com/S3GAD3/rastro-osint/issues">repositorio</a> con las plantillas de enlace roto, error en una ficha o propuesta. No incluyas datos personales ni de casos reales.</p>
+    <a class="volver" href="index.html">← Volver al portal</a>
+  </div>
+</main>
+<footer>
+  <div><a href="index.html">RASTRO OSINT</a> · <a href="flujos.html">Flujos guiados</a> · <a href="uso-responsable.html">Uso responsable</a></div>
+  <div class="footer-updated">Última actualización: diciembre de 2026</div>
+</footer>
+</body>
+</html>

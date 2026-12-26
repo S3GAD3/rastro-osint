@@ -1,0 +1,18 @@
+name: Error en una ficha
+description: La descripción, las etiquetas o los datos de una ficha no son correctos.
+title: "[Ficha] "
+labels: ["error-ficha"]
+body:
+  - type: input
+    id: recurso
+    attributes:
+      label: Recurso
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Qué está mal y cómo debería ser
+      description: Por ejemplo, ahora exige registro o pago, ya no es gratuito, la descripción no coincide.
+    validations:
+      required: true

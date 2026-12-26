@@ -1,0 +1,24 @@
+name: Propuesta de herramienta
+description: Proponer un recurso nuevo para el catálogo.
+title: "[Propuesta] "
+labels: ["propuesta"]
+body:
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+    validations:
+      required: true
+  - type: textarea
+    id: utilidad
+    attributes:
+      label: Para qué sirve en una investigación
+      description: Qué dato se consulta, si es gratis, si exige registro y si el dato sale a un tercero.
+    validations:
+      required: true
