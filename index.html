@@ -353,6 +353,17 @@ body.xmas .rastro-hero h2::after{content:'🎄';font-size:20px;margin-left:4px;}
 }
 
 /* ── BUSCADOR DEL CATÁLOGO (Fase 3) ─────────────────── */
+.local-mode-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);font-size:14px;}
+.local-mode-row label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:var(--text);}
+.local-mode-row input{width:18px;height:18px;accent-color:#166534;cursor:pointer;}
+.local-mode-info{color:var(--muted);font-size:13px;}
+.local-mode-on{color:#166534;font-weight:700;}
+.sugg-warn{background:#fdeaea;border:1px solid #f2caca;color:#8c1d1d;border-radius:6px;padding:12px 14px;font-size:14.5px;line-height:1.5;}
+.sugg-opsec{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin:4px 0;}
+.sugg-opsec-tercero{background:#fff4e0;border:1px solid #f0d9a8;color:#8a5a00;}
+.sugg-opsec-delicado{background:#fdeaea;border:1px solid #f2caca;color:var(--danger);}
+.sugg-opsec-local{background:#e6f4ea;border:1px solid #b7dfc2;color:#166534;}
+.type-badge.invalid{background:#fdeaea;color:#8c1d1d;border-color:#f2caca;}
 .catalog-tools{max-width:1400px;margin:26px auto 0;padding:0 28px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
 .catalog-tools label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);}
 .catalog-search-wrap{flex:1;min-width:220px;display:flex;gap:8px;}
@@ -425,7 +436,7 @@ body.xmas .rastro-hero h2::after{content:'🎄';font-size:20px;margin-left:4px;}
   <div class="search-card">
     <div class="search-label">🔎 Búsqueda inteligente de pivote</div>
     <div class="search-row">
-      <input type="text" id="smartSearch" placeholder="Introduce un teléfono, email, usuario, dominio, IP o URL…" autocomplete="off" spellcheck="false">
+      <input type="text" id="smartSearch" placeholder="Introduce un teléfono, email, usuario, dominio, IP, URL, IMEI, IBAN, wallet o DNI…" autocomplete="off" spellcheck="false">
       <button class="search-clear" id="searchClear" type="button">✕</button>
     </div>
     <span class="type-badge" id="typeBadge"></span>
@@ -436,6 +447,12 @@ body.xmas .rastro-hero h2::after{content:'🎄';font-size:20px;margin-left:4px;}
       <span class="hint-chip" data-v="usuario123">usuario123</span>
       <span class="hint-chip" data-v="dominio-ejemplo.com">dominio-ejemplo.com</span>
       <span class="hint-chip" data-v="185.60.216.35">185.60.216.35</span>
+      <span class="hint-chip" data-v="12345678Z">12345678Z</span>
+      <span class="hint-chip" data-v="ES91 2100 0418 4502 0005 1332">ES91 2100…1332</span>
+    </div>
+    <div class="local-mode-row">
+      <label><input type="checkbox" id="localMode"> 🔒 Sin salir del navegador</label>
+      <span class="local-mode-info" id="localModeInfo">Oculta los recursos de terceros y deja solo las herramientas propias RASTRO.</span>
     </div>
     <div class="sugg-box" id="suggBox"></div>
   </div>
@@ -623,7 +640,67 @@ renderRastroGrid();
 // SMART SEARCH / DETECCIÓN DE TIPO DE DATO
 // ═══════════════════════════════════════════════════════════
 const enc = v => encodeURIComponent(v);
-const TYPE_LABELS = {email:'CORREO ELECTRÓNICO',phone:'TELÉFONO',ip:'DIRECCIÓN IP',url:'URL',domain:'DOMINIO',username:'NOMBRE DE USUARIO',plate:'MATRÍCULA',texto:'TEXTO / NOMBRE'};
+const TYPE_LABELS = {email:'CORREO ELECTRÓNICO',phone:'TELÉFONO',ip:'DIRECCIÓN IP',url:'URL',domain:'DOMINIO',username:'NOMBRE DE USUARIO',plate:'MATRÍCULA',imei:'IMEI',iban:'IBAN',wallet:'WALLET CRIPTO',dni:'DNI / NIF',texto:'TEXTO / NOMBRE'};
+
+// ── Validación local de identificadores (Fase 4) ──────────────────────────
+// analyzeValue devuelve {type, valid, subtype?, error?}. Si el formato parece
+// de un tipo con dígito de control pero el control falla, valid=false y el
+// pivote avisa sin lanzar sugerencias.
+function luhnOk(digits){
+  let sum = 0;
+  for (let i = 0; i < digits.length; i++){
+    let d = +digits[digits.length - 1 - i];
+    if (i % 2 === 1){ d *= 2; if (d > 9) d -= 9; }
+    sum += d;
+  }
+  return sum % 10 === 0;
+}
+function ibanMod97(iban){
+  const rearranged = iban.slice(4) + iban.slice(0, 4);
+  let resto = 0;
+  for (const ch of rearranged){
+    const code = ch >= 'A' && ch <= 'Z' ? String(ch.charCodeAt(0) - 55) : ch;
+    for (const d of code) resto = (resto * 10 + (+d)) % 97;
+  }
+  return resto;
+}
+const DNI_LETRAS = 'TRWAGMYFPDXBNJZSQVHLCKE';
+function analyzeValue(raw){
+  const v = (raw || '').trim();
+  if (!v) return null;
+  const compact = v.replace(/[\s-]/g, '').toUpperCase();
+  // Wallet ETH
+  if (/^0x[0-9a-fA-F]{40}$/.test(v)) return {type:'wallet', valid:true, subtype:'eth'};
+  // Wallet BTC bech32 / legacy / segwit (formato; sin checksum base58 completo)
+  if (/^bc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{39,59}$/i.test(v)) return {type:'wallet', valid:true, subtype:'btc'};
+  if (/^[13][a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(v)) return {type:'wallet', valid:true, subtype:'btc'};
+  // IBAN: 2 letras país + 2 dígitos control + BBAN alfanumérico (15-34 total)
+  if (/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(compact) && compact.length >= 15 && compact.length <= 34){
+    if (ibanMod97(compact) === 1) return {type:'iban', valid:true};
+    return {type:'iban', valid:false, error:'Parece un IBAN, pero los dígitos de control no cuadran (módulo 97). Revisa si falta o sobra algún dígito antes de consultarlo en ningún sitio.'};
+  }
+  // DNI: 8 dígitos + letra
+  let m = compact.match(/^(\d{8})([A-Z])$/);
+  if (m){
+    const esperada = DNI_LETRAS[parseInt(m[1], 10) % 23];
+    if (m[2] === esperada) return {type:'dni', valid:true};
+    return {type:'dni', valid:false, error:'Parece un DNI, pero la letra de control no corresponde a ese número (debería ser «' + esperada + '»). No lo busques tal cual: probablemente hay un dígito mal copiado.'};
+  }
+  // NIE: X/Y/Z + 7 dígitos + letra
+  m = compact.match(/^([XYZ])(\d{7})([A-Z])$/);
+  if (m){
+    const num = parseInt('XYZ'.indexOf(m[1]) + m[2], 10);
+    const esperada = DNI_LETRAS[num % 23];
+    if (m[3] === esperada) return {type:'dni', valid:true, subtype:'nie'};
+    return {type:'dni', valid:false, error:'Parece un NIE, pero la letra de control no corresponde (debería ser «' + esperada + '»). Revisa el número antes de consultarlo.'};
+  }
+  // IMEI: 15 dígitos con Luhn (antes que teléfono, que también admite 15)
+  if (/^\d{15}$/.test(compact)){
+    if (luhnOk(compact)) return {type:'imei', valid:true};
+    return {type:'imei', valid:false, error:'Son 15 dígitos, como un IMEI, pero el dígito de control (Luhn) no cuadra. Si era un teléfono internacional, escríbelo con + y prefijo de país.'};
+  }
+  return {type: detectType(v), valid:true};
+}
 
 function detectType(raw){
   const v = (raw||'').trim();
@@ -648,7 +725,7 @@ function ownTool(id, reason){
 function ext(name, url, reason, color){ return {name, own:false, reason, mode:'direct', url, color:color||'#125a9c'}; }
 function extCopy(name, url, reason, color){ return {name, own:false, reason, mode:'copy', url, color:color||'#125a9c'}; }
 
-function buildSuggestions(type, value){
+function buildSuggestions(type, value, subtype){
   const v = value.trim();
   const q = enc(v);
   const qq = enc('"'+v+'"');
@@ -718,6 +795,35 @@ function buildSuggestions(type, value){
       ext('Wayback Machine', `https://web.archive.org/web/*/${q}`, 'Versiones históricas archivadas de la URL.', '#5d6b78'),
       extCopy('PhishTank', 'https://www.phishtank.com', 'Comprueba si la URL está reportada como phishing.', '#a66b00'),
     ];
+    case 'imei': return [
+      ownTool('rastro-phone','Contexto del terminal y del número asociado: normalización, operadora y playbook de telefonía.'),
+      Object.assign(extCopy('IMEI.info', 'https://www.imei.info', 'Modelo, marca y especificaciones del terminal a partir del IMEI.', '#125a9c'), {aviso:'tercero'}),
+      Object.assign(extCopy('IMEI24 Blacklist Check', 'https://imei24.com/blacklist_check/', 'Comprueba si el IMEI figura en listas negras de terminales bloqueados.', '#a66b00'), {aviso:'tercero'}),
+      ext('Google (dork)', `https://www.google.com/search?q=${qq}`, 'Busca el IMEI entrecomillado en anuncios, foros y documentos indexados.', '#5d6b78'),
+    ];
+    case 'iban': return [
+      ownTool('rastro-finint','Valida el IBAN en local, identifica entidad y país, y documenta la investigación financiera sin que el dato salga del navegador.'),
+      Object.assign(extCopy('IBAN Checker', 'https://es.iban.com/iban-checker', 'Validación y datos de la entidad en un servicio comercial externo.', '#a66b00'), {delicado:'El IBAN completo saldría a un tercero comercial y puede quedar registrado. La validación ya la tienes en local con RASTRO FININT.'}),
+      ext('Google (dork)', `https://www.google.com/search?q=${enc(DK_MODS.iban(v))}`, 'Busca el IBAN en sus formatos con y sin espacios en la web indexada.', '#5d6b78'),
+    ];
+    case 'wallet': return subtype === 'eth' ? [
+      ownTool('rastro-finint','Documenta la wallet y sus movimientos en el expediente financiero, con grafo e informe.'),
+      Object.assign(ext('Ethplorer', `https://ethplorer.io/es/address/${q}`, 'Saldo, tokens y transacciones de la dirección Ethereum.', '#0e7490'), {aviso:'tercero'}),
+      Object.assign(ext('Blockchair', `https://blockchair.com/ethereum/address/${q}`, 'Explorador multi-cadena: movimientos y contrapartes.', '#287a4b'), {aviso:'tercero'}),
+      ext('Google (dork)', `https://www.google.com/search?q=${qq}`, 'Busca la dirección entrecomillada en foros, anuncios y documentos.', '#5d6b78'),
+    ] : [
+      ownTool('rastro-finint','Documenta la wallet y sus movimientos en el expediente financiero, con grafo e informe.'),
+      Object.assign(ext('Mempool.space', `https://mempool.space/es/address/${q}`, 'Saldo y transacciones de la dirección Bitcoin.', '#a66b00'), {aviso:'tercero'}),
+      Object.assign(ext('Blockchair', `https://blockchair.com/bitcoin/address/${q}`, 'Explorador multi-cadena: movimientos y contrapartes.', '#287a4b'), {aviso:'tercero'}),
+      Object.assign(extCopy('WalletExplorer', 'https://www.walletexplorer.com', 'Agrupa direcciones en wallets y etiqueta servicios conocidos.', '#6b46c1'), {aviso:'tercero'}),
+      ext('Google (dork)', `https://www.google.com/search?q=${qq}`, 'Busca la dirección entrecomillada en foros, anuncios y documentos.', '#5d6b78'),
+    ];
+    case 'dni': return [
+      ownTool('rastro-person','Expediente de persona: matriz de dorks, cuaderno de evidencias anti-homónimos, grafo e informe.'),
+      ownTool('rastro-company','Si el documento es de un autónomo o administrador: valida NIF/CIF y documenta la investigación societaria.'),
+      Object.assign(extCopy('InfoNIF', 'https://infonif.economia3.com', 'Datos mercantiles asociados a un NIF de empresa o autónomo.', '#125a9c'), {aviso:'tercero'}),
+      ext('Google (dork)', `https://www.google.com/search?q=${qq}`, 'Busca el documento entrecomillado en la web indexada (BOE, resoluciones, listados).', '#5d6b78'),
+    ];
     default: return [
       ownTool('rastro-person','Si es el nombre de una persona: matriz de dorks, cuaderno de evidencias anti-homónimos, grafo e informe.'),
       ownTool('rastro-link','Para organizar en un grafo las entidades y relaciones que vayas encontrando.'),
@@ -737,6 +843,9 @@ function makeSuggCard(it, value){
     ${it.own?'<span class="sugg-own">★ HERRAMIENTA PROPIA RASTRO</span>':''}
     <div class="sugg-name">${it.icon?it.icon+' ':''}${it.name}</div>
     <div class="sugg-reason">${it.reason}</div>
+    ${it.own ? '<span class="sugg-opsec sugg-opsec-local">🔒 Local · el dato no sale del navegador</span>'
+      : it.delicado ? '<span class="sugg-opsec sugg-opsec-delicado">Uso delicado · se pedirá confirmación</span>'
+      : '<span class="sugg-opsec sugg-opsec-tercero">El dato sale a un tercero</span>'}
     <button class="sugg-btn" type="button">${it.mode==='copy' ? 'Copiar y abrir ↗' : 'Abrir ↗'}</button>
   `;
   card.querySelector('.sugg-btn').addEventListener('click', () => {
@@ -759,20 +868,33 @@ function renderSuggestions(value){
   const hintRow = document.getElementById('hintRow');
   const badge = document.getElementById('typeBadge');
   const clearBtn = document.getElementById('searchClear');
-  const type = detectType(value);
+  const analisis = analyzeValue(value);
   clearBtn.classList.toggle('show', !!value);
-  if(!type){
+  if(!analisis){
     box.innerHTML=''; box.classList.remove('show');
     hintRow.style.display='flex';
-    badge.classList.remove('show');
+    badge.classList.remove('show','invalid');
     return;
   }
   hintRow.style.display='none';
-  const label = TYPE_LABELS[type] || 'DATO';
-  badge.textContent = '● Detectado: ' + label;
+  const label = TYPE_LABELS[analisis.type] || 'DATO';
+  if (!analisis.valid){
+    badge.textContent = '⚠ ' + label + ' no válido';
+    badge.classList.add('show','invalid');
+    box.innerHTML = '<div class="sugg-warn">⚠️ ' + analisis.error + '</div>';
+    box.classList.add('show');
+    return;
+  }
+  badge.classList.remove('invalid');
+  badge.textContent = '● Detectado: ' + label + (analisis.subtype==='nie' ? ' (NIE)' : analisis.subtype ? ' (' + analisis.subtype.toUpperCase() + ')' : '');
   badge.classList.add('show');
-  const items = buildSuggestions(type, value);
-  box.innerHTML = `<div class="sugg-title">Herramientas más eficientes para investigar este dato (${label.toLowerCase()})</div><div class="sugg-grid"></div>`;
+  let items = buildSuggestions(analisis.type, value, analisis.subtype);
+  let ocultas = 0;
+  if (window.RASTRO_LOCAL_MODE){
+    ocultas = items.filter(it => !it.own).length;
+    items = items.filter(it => it.own);
+  }
+  box.innerHTML = `<div class="sugg-title">Herramientas más eficientes para investigar este dato (${label.toLowerCase()})${ocultas ? ' · 🔒 modo local: ' + ocultas + ' de terceros ocultas' : ''}</div><div class="sugg-grid"></div>`;
   const grid = box.querySelector('.sugg-grid');
   items.forEach(it => grid.appendChild(makeSuggCard(it, value)));
   box.classList.add('show');
@@ -807,6 +929,26 @@ document.querySelectorAll('.hint-chip').forEach(chip=>{
     smartInput.focus();
   });
 });
+
+// Modo «sin salir del navegador» (Fase 4): oculta terceros en pivote y catálogo.
+window.RASTRO_LOCAL_MODE = false;
+try { window.RASTRO_LOCAL_MODE = localStorage.getItem('rastroLocalMode') === '1'; } catch(e) {}
+const localModeToggle = document.getElementById('localMode');
+const localModeInfo = document.getElementById('localModeInfo');
+function aplicarModoLocal(emitir){
+  localModeToggle.checked = !!window.RASTRO_LOCAL_MODE;
+  localModeInfo.innerHTML = window.RASTRO_LOCAL_MODE
+    ? '<span class="local-mode-on">Activo:</span> solo herramientas propias RASTRO; los recursos de terceros están ocultos en el pivote y el catálogo.'
+    : 'Oculta los recursos de terceros y deja solo las herramientas propias RASTRO.';
+  if (emitir) window.dispatchEvent(new CustomEvent('rastro-local-mode'));
+  if (smartInput.value) renderSuggestions(smartInput.value);
+}
+localModeToggle.addEventListener('change', () => {
+  window.RASTRO_LOCAL_MODE = localModeToggle.checked;
+  try { localStorage.setItem('rastroLocalMode', window.RASTRO_LOCAL_MODE ? '1' : '0'); } catch(e) {}
+  aplicarModoLocal(true);
+});
+aplicarModoLocal(false);
 </script>
 <script>
 // ═══════════════════════════════════════════════════════════
@@ -950,7 +1092,7 @@ document.getElementById('delGo').addEventListener('click', () => {
 });
 
 function makeLinkCard(link, color) {
-  const f = fav(link.url);
+  const f = window.RASTRO_LOCAL_MODE ? '' : fav(link.url);
   const card = document.createElement('a');
   card.className = 'link-card';
   card.href = link.url;
@@ -1244,6 +1386,16 @@ function coincideDork(qNorm, sec, sub, dork) {
   return qNorm.split(/\s+/).every(p => texto.includes(p));
 }
 
+// Modo local: solo fichas propias (s3gad3.github.io o repos S3GAD3); los dorks
+// ejecutan en Google, así que también se ocultan.
+function esPropia(link){
+  try {
+    const u = new URL(link.url);
+    return u.hostname === 's3gad3.github.io' || (u.hostname === 'github.com' && /^\/S3GAD3\//i.test(u.pathname));
+  } catch(e) { return false; }
+}
+function visibleEnModo(link){ return !window.RASTRO_LOCAL_MODE || esPropia(link); }
+
 function renderSection(sec, qNorm) {
   const block = document.createElement('div');
   block.className = 'sec-block' + (qNorm ? ' searching' : '');
@@ -1255,7 +1407,7 @@ function renderSection(sec, qNorm) {
     if (sub.isDorks) { visibles += (sub.dorks || []).filter(d => coincideDork(qNorm, sec, sub, d)).length; }
     else if (sub.links) {
       cnt += sub.links.length;
-      visibles += sub.links.filter(l => coincide(qNorm, sec, sub, l)).length;
+      visibles += sub.links.filter(l => visibleEnModo(l) && coincide(qNorm, sec, sub, l)).length;
     }
   });
 
@@ -1298,7 +1450,7 @@ function renderSection(sec, qNorm) {
     panel.dataset.idx = idx;
 
     if (sub.isDorks) {
-      const dorks = (sub.dorks||[]).filter(d => coincideDork(qNorm, sec, sub, d));
+      const dorks = window.RASTRO_LOCAL_MODE ? [] : (sub.dorks||[]).filter(d => coincideDork(qNorm, sec, sub, d));
       if (qNorm && dorks.length===0) { panel.style.display='none'; }
       else {
         panel.appendChild(makeDorkHint());
@@ -1308,7 +1460,7 @@ function renderSection(sec, qNorm) {
         panel.appendChild(grid);
       }
     } else {
-      const links = (sub.links||[]).filter(l => coincide(qNorm, sec, sub, l));
+      const links = (sub.links||[]).filter(l => visibleEnModo(l) && coincide(qNorm, sec, sub, l));
       if (qNorm && links.length===0) { panel.style.display='none'; }
       const grid = document.createElement('div');
       if (sec.isExtensions) {
@@ -1353,7 +1505,7 @@ function render() {
   SECTIONS.forEach(sec => {
     if (activeSec!=='all' && sec.id!==activeSec) return;
     const { block, visibles } = renderSection(sec, qNorm || null);
-    if (qNorm && visibles===0) return;
+    if ((qNorm || window.RASTRO_LOCAL_MODE) && visibles===0) return;
     resultados += visibles;
     mainEl.appendChild(block);
   });
@@ -1364,6 +1516,8 @@ function render() {
   } else if (activeSec!=='all') {
     const sec = SECTIONS.find(s => s.id===activeSec);
     countEl.innerHTML = '<b>' + resultados + '</b> fichas en ' + (sec ? sec.title : '');
+  } else if (window.RASTRO_LOCAL_MODE) {
+    countEl.innerHTML = '🔒 Modo local: <b>' + resultados + '</b> fichas propias visibles · ' + (total - resultados) + ' de terceros ocultas';
   } else {
     countEl.innerHTML = '<b>' + total + '</b> fichas en ' + SECTIONS.length + ' categorías';
   }
@@ -1371,7 +1525,7 @@ function render() {
   if (mainEl.children.length===0) {
     const div = document.createElement('div');
     div.className = 'no-results';
-    div.textContent = 'Sin resultados en el catálogo para «' + catalogQuery.trim() + '». Prueba con otra palabra o limpia la búsqueda.';
+    div.textContent = window.RASTRO_LOCAL_MODE && !qNorm ? 'Sin fichas propias en esta vista. Desactiva el modo «sin salir del navegador» para ver el catálogo completo.' : 'Sin resultados en el catálogo para «' + catalogQuery.trim() + '». Prueba con otra palabra o limpia la búsqueda.';
     mainEl.appendChild(div);
   }
 }
@@ -1436,6 +1590,8 @@ catalogClear.addEventListener('click', () => {
   render();
   catalogInput.focus();
 });
+
+window.addEventListener('rastro-local-mode', render);
 
 // Arranque: si la URL trae #categoria, abrir directamente en ella.
 const secInicial = seccionPorHash();

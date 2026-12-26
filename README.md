@@ -107,8 +107,14 @@ Al escribir un dato en el buscador de la cabecera, el portal reconoce su tipo y 
 - **dirección IP** (IPv4 e IPv6)
 - **URL**
 - **matrícula de vehículo** (formatos españoles)
+- **IMEI** (15 dígitos, con validación Luhn)
+- **IBAN** (con validación módulo 97)
+- **wallet cripto** (Bitcoin legacy/segwit/bech32 y Ethereum)
+- **DNI / NIE** (con letra de control)
 
-Si el dato no encaja en ninguno de estos tipos, se trata como texto libre. La detección se hace en el navegador con JavaScript; el dato solo se envía a un servicio externo cuando abres una de las herramientas propuestas.
+Los identificadores con dígito de control se validan en local antes de sugerir: si un DNI, IBAN o IMEI no cuadra, el portal avisa y no propone herramientas como si fuera válido. Si el dato no encaja en ninguno de estos tipos, se trata como texto libre. La detección se hace en el navegador con JavaScript; el dato solo se envía a un servicio externo cuando abres una de las herramientas propuestas, y cada sugerencia indica si el dato sale a un tercero o se queda en local.
+
+El interruptor **«Sin salir del navegador»** oculta los recursos de terceros en el pivote y el catálogo, dejando solo las herramientas propias RASTRO; el ajuste se recuerda en el navegador.
 
 Además, el buscador del catálogo (sobre las categorías) filtra las fichas por nombre, descripción o categoría, y cada categoría tiene enlace directo para compartir, por ejemplo `#telefonos`.
 
