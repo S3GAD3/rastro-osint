@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flujos guiados · RASTRO OSINT</title>
-<meta name="description" content="Flujos de investigación en fuentes abiertas paso a paso: qué preservar primero, en qué orden consultar, qué no está en fuentes abiertas y errores típicos. Flujos: estafa online, phishing, estafa bancaria, hijo en apuros, estafa del CEO, compraventa y entradas y falsa inversión (pig butchering).">
+<meta name="description" content="Flujos de investigación en fuentes abiertas paso a paso: qué preservar primero, en qué orden consultar, qué no está en fuentes abiertas y errores típicos. Flujos: estafa online, phishing, estafa bancaria, hijo en apuros, estafa del CEO, compraventa y entradas falsa inversión (pig butchering), sextorsión y grooming.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>:root{--navy:#071a33;--navy2:#0b234a;--blue:#125a9c;--sky:#5eb1ff;--bg:#e9edf2;--panel:#fff;--text:#172432;--muted:#5d6b78;--border:#b9c4cf}*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.7}header{background:linear-gradient(165deg,var(--navy),var(--navy2));color:#fff;border-bottom:4px solid var(--blue);padding:26px 28px 30px}.header-inner,main{max-width:980px;margin:0 auto}.brand{font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase}.brand a{color:#9fb4cc;text-decoration:none}h1{font-family:Oswald,sans-serif;font-size:clamp(30px,5vw,44px);text-transform:uppercase;line-height:1.1;margin-top:10px}h1 .accent{color:var(--sky)}.lead{margin-top:12px;color:#c3d3e6;max-width:760px}main{padding:34px 28px 80px}.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:28px 32px;box-shadow:0 2px 6px rgba(7,26,51,.06);margin-bottom:24px}h2{font-family:Oswald,sans-serif;font-size:19px;text-transform:uppercase;color:var(--navy2);margin:30px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--border)}h2:first-child{margin-top:0}h3{font-size:16px;color:var(--navy2);margin:20px 0 8px}p{margin-bottom:12px}ol,ul{margin:0 0 14px 22px}li{margin-bottom:7px}a{color:var(--blue);font-weight:600}code{background:#eef3f8;padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-all}.aviso{background:#fdf6e3;border:1px solid #f0dcae;border-left:4px solid #d9a400;border-radius:6px;padding:13px 16px;margin:18px 0}.paso{display:flex;gap:16px;margin:22px 0}.num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:Oswald,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}.paso>div{flex:1;min-width:0}.indice{list-style:none;margin:0}.indice li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 4px;border-bottom:1px solid var(--border);margin:0}.tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.tag.ok{color:#1f7a4d}.volver{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:6px}footer{background:var(--navy);color:#9fb4cc;padding:26px 28px;text-align:center;font-size:13.5px}footer a{color:var(--sky);text-decoration:none;font-weight:600}@media(max-width:760px){main{padding:24px 16px 60px}.card{padding:22px 20px}header{padding:22px 16px 26px}}</style></head>
 <body><header><div class="header-inner"><div class="brand"><a href="index.html">RASTRO OSINT · S3GAD3</a></div><h1>Flujos <span class="accent">guiados</span></h1><p class="lead">El catálogo ordena las herramientas por tipo de dato. Estos flujos las ordenan por caso: qué preservar primero, en qué orden consultar, qué no vas a encontrar en fuentes abiertas y qué errores evitar. Pensados para investigación en fuentes abiertas con base legal; lee antes el marco de <a href="uso-responsable.html" style="color:var(--sky)">uso responsable</a>.</p></div></header>
@@ -20,8 +20,8 @@
 </ul>
 <h3>Delitos contra las personas</h3>
 <ul class="indice">
-<li><span>Sextorsión</span><span class="tag">En preparación</span></li>
-<li><span>Grooming</span><span class="tag">En preparación</span></li>
+<li><a href="#sextorsion">Sextorsión</a><span class="tag ok">Disponible</span></li>
+<li><a href="#grooming">Grooming</a><span class="tag ok">Disponible</span></li>
 </ul>
 <div class="aviso"><b>Abuso sexual infantil:</b> si encuentras material o una sospecha de abuso sexual de menores, no lo descargues, no lo busques y no lo reenvíes. Conserva solo lo mínimo imprescindible sin acceder al contenido y acude de inmediato a los canales oficiales de denuncia. Este proyecto no ofrece ningún flujo de investigación sobre ese material.</div>
 </div>
@@ -386,6 +386,110 @@
 <h3>Cierre: el informe</h3>
 <p>Cronología de captación y aportaciones, plataforma y dominio documentados, wallets y txid con su trazabilidad pública, comprobación CNMV, consultas con fecha y resultado, preservaciones con hash y qué queda para la vía legal. Declara todos los importes, también los pequeños retiros iniciales: forman parte del guion.</p>
 <div class="aviso"><b>Alcance:</b> este flujo ordena la documentación y el trabajo de fuentes abiertas; no garantiza la recuperación de los fondos.</div>
+</div></div>
+</div>
+
+<div class="card" id="sextorsion">
+<h2>Flujo 8 · Sextorsión</h2>
+<p>Amenaza de difundir material íntimo —real, manipulado o inventado— si no se paga o se envía más. Lo primero es la persona, no la investigación: la amenaza busca pánico y prisa, y casi siempre se desinfla si no se paga, no se envía más y se corta el contacto tras preservar. Este flujo ordena cómo proteger, preservar y documentar sin difundir el material.</p>
+<div class="paso"><div class="num">1</div><div>
+<h3>Protege y preserva, sin difundir</h3>
+<ul>
+<li><b>No pagues ni envíes más material</b>: pagar no borra nada y suele traer nuevas exigencias. No negocies en solitario ni de madrugada: busca apoyo de una persona de confianza.</li>
+<li>Preserva la <b>conversación completa</b> (exportación o capturas con fecha y hora), el <b>perfil</b> que amenaza (nombre de usuario, URL, foto, ID si es visible) y cada <b>amenaza</b> literal con su hora. Captura con <b>RASTRO CAPTURE</b> lo que sea web, con su huella hash.</li>
+<li>El material íntimo <b>no se reenvía</b> a nadie para «que lo vea»: ni a amistades, ni a grupos, ni a servicios no oficiales. Se conserva en un único lugar seguro y solo se aporta por los canales formales si se denuncia.</li>
+<li>Anota la cronología: primer contacto, cómo se obtuvo el material, amenazas, exigencias y pagos si los hubo.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">2</div><div>
+<h3>Inventaría los identificadores</h3>
+<p>Nombre de usuario y URL del perfil, teléfono, correo, wallet o IBAN si pidieron pago, y textos exactos de las amenazas. Valida teléfono, IBAN o wallet en el <a href="index.html">pivote del portal</a> antes de consultar.</p>
+</div></div>
+<div class="paso"><div class="num">3</div><div>
+<h3>Consulta y actúa en este orden</h3>
+<ol>
+<li><b>Reporte en la plataforma.</b> Denuncia la cuenta y la conversación desde la propia aplicación o web oficial, aportando lo preservado: las plataformas retiran cuentas y contenido que incumple sus normas, y el reporte deja constancia interna aunque la cuenta desaparezca.</li>
+<li><b>Retirada preventiva del material.</b> Recursos gratuitos como <b>StopNCII.org</b> (para personas adultas) y <b>Take It Down</b> (para menores) permiten crear una huella digital de la imagen en tu propio dispositivo, sin subir la imagen, para que las plataformas participantes bloqueen su difusión. Hazlo cuanto antes, aunque aún no se haya publicado nada.</li>
+<li><b>El contacto, con cautela.</b> Teléfono en <a href="https://s3gad3.github.io/rastro-phone/">RASTRO PHONE</a> y categoría <a href="index.html#telefonos">Teléfonos</a>; usuario en <a href="index.html#nombres-de-usuario">Nombres de Usuario</a> y <a href="index.html#redes-sociales-socmint">Redes Sociales · SOCMINT</a>. La foto de perfil puede buscarse con <a href="https://s3gad3.github.io/rastro-image/">RASTRO IMAGE</a> y la categoría <a href="index.html#imagenes-imint">Imágenes · IMINT</a> —solo la foto pública del perfil, nunca el material íntimo—: suele ser una identidad robada y reutilizada con más víctimas.</li>
+<li><b>El dinero, si se pagó.</b> IBAN o wallet en <a href="https://s3gad3.github.io/rastro-finint/">RASTRO FININT</a> y categorías <a href="index.html#investigacion-financiera-finint">Investigación Financiera</a> y <a href="index.html#criptomonedas">Criptomonedas</a>; aviso al banco para intentar la retrocesión sin promesas.</li>
+<li><b>Lo ya publicado por otros.</b> Busca el usuario y el teléfono entre comillas en <a href="index.html#buscadores-y-plataformas">Buscadores y Plataformas</a>: el mismo perfil suele amenazar a varias personas.</li>
+</ol>
+</div></div>
+<div class="paso"><div class="num">4</div><div>
+<h3>Lo que NO está en fuentes abiertas</h3>
+<ul>
+<li>La identidad tras el perfil, el teléfono o la cuenta de cobro: plataforma, operadora y banco la tienen y se obtiene por la vía legal prevista.</li>
+<li>La garantía de que el material no exista o no se difunda: nadie puede prometer el borrado total; sí se puede reducir mucho el riesgo con el reporte y la huella preventiva.</li>
+<li>Recuperar un pago en cripto o por transferencia inmediata: documentar el destino ayuda a la vía legal, no revierte el envío.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">5</div><div>
+<h3>Errores típicos</h3>
+<ul>
+<li><b>Pagar</b> o enviar más material para «ganar tiempo»: alimenta la exigencia siguiente.</li>
+<li><b>Borrar la conversación</b> o la cuenta propia por vergüenza: se pierde la evidencia y la plataforma ya no puede actuar sobre lo borrado.</li>
+<li><b>Negociar en solitario</b> y seguir el ritmo del extorsionador: corta el contacto tras preservar y pide apoyo.</li>
+<li><b>Difundir el material</b> enseñándolo a terceros o subiéndolo a servicios que prometen borrarlo por dinero: segunda victimización y posible estafa.</li>
+<li><b>Contratar «recuperadores» o hackers</b> que prometen identificar o borrar a cambio de un pago previo.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">6</div><div>
+<h3>Cierre: el informe y el apoyo</h3>
+<p>Cronología, perfil y amenazas preservados con hash, reportes a plataforma y huella preventiva si se hizo, consultas con fecha y resultado, pagos si los hubo y qué queda para la vía legal. Y lo importante: la víctima no tiene la culpa de la extorsión; acompáñala a denunciar si quiere hacerlo y valora apoyo psicológico si el daño lo requiere.</p>
+<div class="aviso"><b>Alcance:</b> este flujo ordena la protección, la preservación y el trabajo de fuentes abiertas; no garantiza que el material no se difunda ni la identificación del autor.</div>
+</div></div>
+</div>
+
+<div class="card" id="grooming">
+<h2>Flujo 9 · Grooming</h2>
+<p>Un adulto —o quien dice serlo— contacta con un menor en redes o juegos, se gana su confianza y busca conversaciones o material de índole sexual, o un encuentro. Aquí el orden es distinto: <b>primero proteger al menor</b>, después preservar e identificar cuentas, y nunca investigar por cuenta propia al sospechoso.</p>
+<div class="paso"><div class="num">1</div><div>
+<h3>Protege al menor y preserva las conversaciones</h3>
+<ul>
+<li><b>Seguridad primero:</b> corta el contacto del menor con esa cuenta sin borrar nada, revisa con calma si hubo encuentro, envío de material o amenazas, y acude a los canales oficiales de denuncia cuanto antes. El menor no tiene la culpa: no lo castigues ni le quites el dispositivo como sanción, porque además perderías la evidencia.</li>
+<li>Preserva las <b>conversaciones completas</b> tal cual están en el dispositivo o la cuenta: exportación o capturas con fecha y hora visibles, incluidos mensajes borrados que aún se vean, notas de voz y datos de la cuenta que contactó. No edites ni reordenes.</li>
+<li>Anota la cronología: primer contacto, plataforma y juego o red, cambios de plataforma («pásate a esta otra app»), peticiones, regalos o recargas, y cualquier dato que el sospechoso diera de sí mismo.</li>
+<li><b>No contactes con el sospechoso</b>, no le avises de que lo sabes y <b>no te hagas pasar por el menor</b> para seguir la conversación: contamina la investigación y puede poner al menor en riesgo.</li>
+</ul>
+<div class="aviso"><b>Material sexual de menores:</b> si en la conversación hay material de índole sexual de un menor, no lo descargues, no lo busques, no lo reenvíes y no lo copies «para la denuncia». Déjalo donde está, conserva el dispositivo y sigue la nota del índice de esta página: canales oficiales de denuncia de inmediato.</div>
+</div></div>
+<div class="paso"><div class="num">2</div><div>
+<h3>Inventaría los identificadores de la cuenta</h3>
+<p>Nombre de usuario y URL del perfil en cada plataforma, ID numérico si es visible, teléfono o correo si los compartió, foto de perfil pública y textos característicos. Valida el teléfono en el <a href="index.html">pivote del portal</a> antes de consultar.</p>
+</div></div>
+<div class="paso"><div class="num">3</div><div>
+<h3>Identifica cuentas y reporta, en este orden</h3>
+<ol>
+<li><b>Reporte en la plataforma.</b> Denuncia la cuenta y la conversación desde la aplicación oficial en cada red o juego donde contactó: las plataformas conservan registros internos y pueden actuar sobre la cuenta; el reporte no sustituye a la denuncia formal.</li>
+<li><b>El ID numérico.</b> El nombre de usuario cambia; el ID interno de la cuenta, no. La extensión <b>RASTRO SOCIAL ID</b> obtiene el ID numérico de perfiles de Instagram, Facebook, TikTok y X y su conversión inversa (<a href="instalacion.html">guía de instalación</a>): anótalo junto al usuario y la fecha, porque es el dato que mejor identifica la cuenta aunque cambie de nombre.</li>
+<li><b>El mismo usuario en otras plataformas.</b> Categorías <a href="index.html#nombres-de-usuario">Nombres de Usuario</a> y <a href="index.html#redes-sociales-socmint">Redes Sociales · SOCMINT</a>: el sospechoso suele reutilizar usuario, foto o textos en varias redes y juegos. Documenta cada perfil con captura y URL, sin seguirlo ni interactuar desde cuentas personales ni del menor.</li>
+<li><b>El teléfono, si lo hay.</b> <a href="https://s3gad3.github.io/rastro-phone/">RASTRO PHONE</a> y categoría <a href="index.html#telefonos">Teléfonos</a>; busca también el número y frases exactas entre comillas en <a href="index.html#buscadores-y-plataformas">Buscadores y Plataformas</a>. La foto de perfil pública puede contrastarse con <a href="https://s3gad3.github.io/rastro-image/">RASTRO IMAGE</a> y la categoría <a href="index.html#imagenes-imint">Imágenes · IMINT</a>: a menudo es una identidad robada.</li>
+<li><b>Patrones.</b> Horarios de actividad, idioma y expresiones, edad que dice tener frente a cómo escribe, regalos o recargas ofrecidas y salto de plataforma: apúntalos como observaciones, sin conclusiones sobre su identidad real.</li>
+</ol>
+</div></div>
+<div class="paso"><div class="num">4</div><div>
+<h3>Lo que NO está en fuentes abiertas</h3>
+<ul>
+<li>La identidad real tras la cuenta, el teléfono o la IP de conexión: plataforma y operadora la tienen y se obtiene por la vía legal prevista.</li>
+<li>Conversaciones con otros menores o el contenido de cuentas ajenas: no se accede a ellas, ni siquiera con buena intención.</li>
+<li>La edad o identidad que el sospechoso declara: en fuentes abiertas solo hay lo que él muestra, que puede ser falso.</li>
+</ul>
+<p>El trabajo de fuentes abiertas aquí es entregar a la vía legal las cuentas identificadas —usuario, ID numérico, URLs, teléfono si lo hay— con las conversaciones preservadas y la cronología.</p>
+</div></div>
+<div class="paso"><div class="num">5</div><div>
+<h3>Errores típicos</h3>
+<ul>
+<li><b>Contactar con el sospechoso</b>, amenazarle o hacerse pasar por el menor: le avisa, borra cuentas y puede escalar el riesgo.</li>
+<li><b>Borrar la conversación</b> o formatear el dispositivo «para proteger» al menor: se destruye la evidencia principal.</li>
+<li><b>Descargar, copiar o reenviar material sexual de un menor</b>, aunque sea para denunciarlo: no se toca; se deja en el dispositivo y se acude a los canales oficiales.</li>
+<li><b>Exponer al menor</b> contando el caso en grupos o redes, o publicando capturas con sus datos.</li>
+<li><b>Esperar a «tener más pruebas»</b> antes de denunciar: la preservación y la identificación de cuentas ayudan, pero la denuncia temprana protege antes.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">6</div><div>
+<h3>Cierre: el informe y la protección</h3>
+<p>Cronología, cuentas identificadas con usuario e ID numérico, conversaciones preservadas sin tocar el material sensible, reportes a plataformas, consultas con fecha y resultado, y qué queda para la vía legal. En paralelo: acompañamiento al menor, revisión de privacidad y contactos en sus cuentas con él, y apoyo profesional si lo necesita.</p>
+<div class="aviso"><b>Alcance:</b> este flujo ordena la protección, la preservación y la identificación de cuentas en fuentes abiertas; la investigación del autor corresponde a la vía legal.</div>
 </div></div>
 </div>
 <div class="card"><a class="volver" href="index.html">← Volver al portal</a></div>
