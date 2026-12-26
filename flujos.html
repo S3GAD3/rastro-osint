@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flujos guiados · RASTRO OSINT</title>
+<meta name="description" content="Flujos de investigación en fuentes abiertas paso a paso: qué preservar primero, en qué orden consultar, qué no está en fuentes abiertas y errores típicos. Primer flujo: estafa online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--navy:#071a33;--navy2:#0b234a;--blue:#125a9c;--sky:#5eb1ff;--bg:#e9edf2;--panel:#fff;--text:#172432;--muted:#5d6b78;--border:#b9c4cf}*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.7}header{background:linear-gradient(165deg,var(--navy),var(--navy2));color:#fff;border-bottom:4px solid var(--blue);padding:26px 28px 30px}.header-inner,main{max-width:980px;margin:0 auto}.brand{font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase}.brand a{color:#9fb4cc;text-decoration:none}h1{font-family:Oswald,sans-serif;font-size:clamp(30px,5vw,44px);text-transform:uppercase;line-height:1.1;margin-top:10px}h1 .accent{color:var(--sky)}.lead{margin-top:12px;color:#c3d3e6;max-width:760px}main{padding:34px 28px 80px}.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:28px 32px;box-shadow:0 2px 6px rgba(7,26,51,.06);margin-bottom:24px}h2{font-family:Oswald,sans-serif;font-size:19px;text-transform:uppercase;color:var(--navy2);margin:30px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--border)}h2:first-child{margin-top:0}h3{font-size:16px;color:var(--navy2);margin:20px 0 8px}p{margin-bottom:12px}ol,ul{margin:0 0 14px 22px}li{margin-bottom:7px}a{color:var(--blue);font-weight:600}code{background:#eef3f8;padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-all}.aviso{background:#fdf6e3;border:1px solid #f0dcae;border-left:4px solid #d9a400;border-radius:6px;padding:13px 16px;margin:18px 0}.paso{display:flex;gap:16px;margin:22px 0}.num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:Oswald,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}.paso>div{flex:1;min-width:0}.indice{list-style:none;margin:0}.indice li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 4px;border-bottom:1px solid var(--border);margin:0}.tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.tag.ok{color:#1f7a4d}.volver{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:6px}footer{background:var(--navy);color:#9fb4cc;padding:26px 28px;text-align:center;font-size:13.5px}footer a{color:var(--sky);text-decoration:none;font-weight:600}@media(max-width:760px){main{padding:24px 16px 60px}.card{padding:22px 20px}header{padding:22px 16px 26px}}</style></head>
+<body><header><div class="header-inner"><div class="brand"><a href="index.html">RASTRO OSINT · S3GAD3</a></div><h1>Flujos <span class="accent">guiados</span></h1><p class="lead">El catálogo ordena las herramientas por tipo de dato. Estos flujos las ordenan por caso: qué preservar primero, en qué orden consultar, qué no vas a encontrar en fuentes abiertas y qué errores evitar. Pensados para investigación en fuentes abiertas con base legal; lee antes el marco de <a href="uso-responsable.html" style="color:var(--sky)">uso responsable</a>.</p></div></header>
+<main>
+<div class="card">
+<h2>Índice de flujos</h2>
+<h3>Estafas</h3>
+<ul class="indice">
+<li><a href="#estafa-online">Estafa online</a><span class="tag ok">Disponible</span></li>
+<li><span>Estafa bancaria</span><span class="tag">En preparación</span></li>
+<li><span>Phishing</span><span class="tag">En preparación</span></li>
+<li><span>Hijo en apuros</span><span class="tag">En preparación</span></li>
+<li><span>Estafa del CEO</span><span class="tag">En preparación</span></li>
+<li><span>Compraventa y entradas</span><span class="tag">En preparación</span></li>
+<li><span>Falsa inversión (pig butchering)</span><span class="tag">En preparación</span></li>
+</ul>
+<h3>Delitos contra las personas</h3>
+<ul class="indice">
+<li><span>Sextorsión</span><span class="tag">En preparación</span></li>
+<li><span>Grooming</span><span class="tag">En preparación</span></li>
+</ul>
+<div class="aviso"><b>Abuso sexual infantil:</b> si encuentras material o una sospecha de abuso sexual de menores, no lo descargues, no lo busques y no lo reenvíes. Conserva solo lo mínimo imprescindible sin acceder al contenido y acude de inmediato a los canales oficiales de denuncia. Este proyecto no ofrece ningún flujo de investigación sobre ese material.</div>
+</div>
+
+<div class="card" id="estafa-online">
+<h2>Flujo 1 · Estafa online</h2>
+<p>Compra que nunca llega, inversión falsa, suplantación de una entidad, cargo no reconocido: casi siempre quedan los mismos rastros —un teléfono, un correo, un dominio o anuncio, un IBAN o una wallet, y una conversación—. El orden importa: primero se preserva, después se consulta, y solo al final se interpreta.</p>
+
+<div class="paso"><div class="num">1</div><div>
+<h3>Preserva antes de tocar nada</h3>
+<p>El anuncio, la página y el perfil pueden desaparecer en horas. Antes de consultar:</p>
+<ul>
+<li>Captura la página completa con <b>RASTRO CAPTURE</b> (extensión; <a href="instalacion.html">guía de instalación</a>): URL visible, fecha y hora, y el informe exportado con su huella hash. Guarda también el archivo original sin editar.</li>
+<li>Exporta o captura la conversación entera (chat, correo con cabeceras si es email: <a href="https://s3gad3.github.io/rastro-header/">RASTRO HEADER</a>), incluidos los datos de pago que te dieron y los justificantes de tus transferencias.</li>
+<li>Anota la cronología con horas: primer contacto, pagos, promesas, silencio. La memoria mezcla; el papel no.</li>
+<li>Si hay imágenes del producto o del supuesto vendedor, consérvalas tal cual, sin reenviarlas por aplicaciones que las compriman: perderías los metadatos.</li>
+</ul>
+</div></div>
+
+<div class="paso"><div class="num">2</div><div>
+<h3>Inventaría los identificadores</h3>
+<p>Lista todo lo que tengas: teléfono, correo, nombre de usuario, dominio o URL, IBAN, wallet, nombre o empresa que dijeron ser, matrícula si hubo vehículo. Pega cada dato en el <a href="index.html">pivote del portal</a>: detecta el tipo, lo valida en tu navegador (letra del DNI, control del IBAN, Luhn del IMEI) y sugiere las consultas en orden, con aviso de qué sale a terceros. Activa el modo «sin salir del navegador» si quieres trabajar solo con herramientas propias.</p>
+</div></div>
+
+<div class="paso"><div class="num">3</div><div>
+<h3>Consulta en este orden</h3>
+<ol>
+<li><b>El dinero primero.</b> IBAN o wallet en <a href="https://s3gad3.github.io/rastro-finint/">RASTRO FININT</a>: validación local, entidad y país del IBAN, y trazabilidad pública de la wallet. Categorías del catálogo: <a href="index.html#investigacion-financiera-finint">Investigación Financiera</a> y <a href="index.html#criptomonedas">Criptomonedas</a>. El IBAN no se pega en validadores externos sin necesidad: FININT ya valida en local.</li>
+<li><b>El contacto.</b> Teléfono en <a href="https://s3gad3.github.io/rastro-phone/">RASTRO PHONE</a> y categoría <a href="index.html#telefonos">Teléfonos</a>; correo en <a href="index.html#correos-electronicos">Correos Electrónicos</a>; usuario en <a href="index.html#nombres-de-usuario">Nombres de Usuario</a> y <a href="index.html#redes-sociales-socmint">Redes Sociales · SOCMINT</a>. Busca el mismo identificador en varias plataformas: la reutilización es la pista más rentable.</li>
+<li><b>La infraestructura.</b> Dominio e IP con las extensiones RASTRO DOMAIN y RASTRO IP y la categoría <a href="index.html#dominios-e-ips">Dominios e IPs</a>: fecha de registro, registrador, certificados, páginas archivadas. Un dominio registrado hace tres días que imita a una entidad conocida ya dice mucho. Si hay web, <a href="https://s3gad3.github.io/rastro-web/">RASTRO WEB</a> y <a href="https://s3gad3.github.io/rastro-link/">RASTRO LINK</a> ayudan a documentarla y relacionarla.</li>
+<li><b>La identidad que dijeron ser.</b> Persona o empresa en <a href="https://s3gad3.github.io/rastro-person/">RASTRO PERSON</a> y <a href="https://s3gad3.github.io/rastro-company/">RASTRO COMPANY</a>, categorías <a href="index.html#personas">Personas</a> y <a href="index.html#empresas">Empresas</a>. Contrasta: ¿existe esa empresa, con esa actividad, en esa dirección?</li>
+<li><b>Las imágenes.</b> Búsqueda inversa y metadatos en <a href="https://s3gad3.github.io/rastro-image/">RASTRO IMAGE</a> y categoría <a href="index.html#imagenes-imint">Imágenes · IMINT</a>: fotos robadas de otro anuncio o de un banco de imágenes son frecuentes.</li>
+<li><b>Lo ya publicado por otros.</b> Busca el teléfono, el IBAN parcial o el dominio entre comillas en <a href="index.html#buscadores-y-plataformas">Buscadores y Plataformas</a>: otras víctimas suelen haber publicado el mismo dato. Ojo con las filtraciones de la categoría <a href="index.html#data-leaks">Data Leaks</a> y con todo lo segregado en <a href="index.html#uso-con-autorizacion">Uso con autorización</a>: solo con base legal clara.</li>
+</ol>
+<p>Apunta cada consulta con fecha, hora y resultado, también las negativas: «consultado el dominio el día X, sin resultados» también es información.</p>
+</div></div>
+
+<div class="paso"><div class="num">4</div><div>
+<h3>Lo que NO está en fuentes abiertas</h3>
+<p>Hay datos que ninguna herramienta OSINT te dará legítimamente, y prometerlos es señal de fraude o de abuso:</p>
+<ul>
+<li>La identidad del titular de un IBAN, de una línea telefónica o de una IP: la tienen el banco, la operadora y el proveedor, y solo se obtiene por la vía legal prevista (denuncia y requerimiento de la autoridad competente, o la vía que corresponda a tu caso).</li>
+<li>Movimientos de la cuenta destino, datos de conexión, contenido de cuentas ajenas o localización de un terminal.</li>
+<li>La recuperación del dinero: quien te escriba ofreciendo recuperarlo a cambio de un pago previo es, casi siempre, la segunda estafa.</li>
+</ul>
+<p>Tu trabajo en fuentes abiertas es llegar a esa vía legal con el paquete hecho: identificadores verificados, cronología y preservaciones con hash.</p>
+</div></div>
+
+<div class="paso"><div class="num">5</div><div>
+<h3>Errores típicos</h3>
+<ul>
+<li><b>Avisar al estafador</b> de que lo estás investigando: borra cuentas, cambia de número y quema los rastros. Primero preserva; el contacto, si procede, al final y con criterio.</li>
+<li><b>Consultar desde tu cuenta personal</b> o seguir al perfil sospechoso: le dejas tu identidad y tu red. Valora cuentas de investigación conforme a tu marco legal y a las normas de cada plataforma.</li>
+<li><b>Pagar a «recuperadores»</b> o a quien promete datos del titular por dinero: segunda estafa o dato ilícito.</li>
+<li><b>Perder los metadatos</b> reenviando imágenes y documentos por mensajería, o editar las capturas. Trabaja sobre copias; los originales no se tocan.</li>
+<li><b>Pegar el dato en cualquier web</b> que prometa identificarlo: cada consulta externa entrega el identificador a un tercero. Revisa las etiquetas del catálogo («El dato sale a un tercero», «Uso delicado») antes de abrir.</li>
+<li><b>Confundir correlación con identidad</b>: que un usuario aparezca en tres sitios no prueba que sea la misma persona. Declara el nivel de confianza de cada hallazgo.</li>
+</ul>
+</div></div>
+
+<div class="paso"><div class="num">6</div><div>
+<h3>Cierre: el informe</h3>
+<p>Ordena el resultado en un informe de investigación breve: resumen del hecho, cronología, identificadores y cómo se verificó cada uno, consultas realizadas con fecha y resultado (incluidas las negativas), preservaciones con su hash, qué queda fuera de fuentes abiertas y qué vía legal corresponde, y nivel de confianza de cada conclusión. Las herramientas RASTRO exportan sus propios informes; úsalos como anexos y cita la herramienta y versión empleadas.</p>
+<div class="aviso"><b>Alcance:</b> este flujo ordena trabajo de fuentes abiertas; no garantiza resultados ni sustituye la vía legal. Documentar bien lo consultado y lo preservado es lo que hace útil el trabajo, salga o no salga el dato.</div>
+</div></div>
+
+<a class="volver" href="index.html">← Volver al portal</a>
+</div>
+</main>
+<footer>Mantenido por <a href="https://github.com/S3GAD3">S3GAD3</a> · <a href="uso-responsable.html">Uso responsable</a> · <a href="instalacion.html">Instalación de extensiones</a><div>Última actualización: diciembre de 2026</div></footer>
+</body></html>
