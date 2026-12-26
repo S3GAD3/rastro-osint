@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flujos guiados · RASTRO OSINT</title>
-<meta name="description" content="Flujos de investigación en fuentes abiertas paso a paso: qué preservar primero, en qué orden consultar, qué no está en fuentes abiertas y errores típicos. Primer flujo: estafa online.">
+<meta name="description" content="Flujos de investigación en fuentes abiertas paso a paso: qué preservar primero, en qué orden consultar, qué no está en fuentes abiertas y errores típicos. Flujos: estafa online, phishing, estafa bancaria e hijo en apuros.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>:root{--navy:#071a33;--navy2:#0b234a;--blue:#125a9c;--sky:#5eb1ff;--bg:#e9edf2;--panel:#fff;--text:#172432;--muted:#5d6b78;--border:#b9c4cf}*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.7}header{background:linear-gradient(165deg,var(--navy),var(--navy2));color:#fff;border-bottom:4px solid var(--blue);padding:26px 28px 30px}.header-inner,main{max-width:980px;margin:0 auto}.brand{font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase}.brand a{color:#9fb4cc;text-decoration:none}h1{font-family:Oswald,sans-serif;font-size:clamp(30px,5vw,44px);text-transform:uppercase;line-height:1.1;margin-top:10px}h1 .accent{color:var(--sky)}.lead{margin-top:12px;color:#c3d3e6;max-width:760px}main{padding:34px 28px 80px}.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:28px 32px;box-shadow:0 2px 6px rgba(7,26,51,.06);margin-bottom:24px}h2{font-family:Oswald,sans-serif;font-size:19px;text-transform:uppercase;color:var(--navy2);margin:30px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--border)}h2:first-child{margin-top:0}h3{font-size:16px;color:var(--navy2);margin:20px 0 8px}p{margin-bottom:12px}ol,ul{margin:0 0 14px 22px}li{margin-bottom:7px}a{color:var(--blue);font-weight:600}code{background:#eef3f8;padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-all}.aviso{background:#fdf6e3;border:1px solid #f0dcae;border-left:4px solid #d9a400;border-radius:6px;padding:13px 16px;margin:18px 0}.paso{display:flex;gap:16px;margin:22px 0}.num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:Oswald,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}.paso>div{flex:1;min-width:0}.indice{list-style:none;margin:0}.indice li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 4px;border-bottom:1px solid var(--border);margin:0}.tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.tag.ok{color:#1f7a4d}.volver{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:6px}footer{background:var(--navy);color:#9fb4cc;padding:26px 28px;text-align:center;font-size:13.5px}footer a{color:var(--sky);text-decoration:none;font-weight:600}@media(max-width:760px){main{padding:24px 16px 60px}.card{padding:22px 20px}header{padding:22px 16px 26px}}</style></head>
 <body><header><div class="header-inner"><div class="brand"><a href="index.html">RASTRO OSINT · S3GAD3</a></div><h1>Flujos <span class="accent">guiados</span></h1><p class="lead">El catálogo ordena las herramientas por tipo de dato. Estos flujos las ordenan por caso: qué preservar primero, en qué orden consultar, qué no vas a encontrar en fuentes abiertas y qué errores evitar. Pensados para investigación en fuentes abiertas con base legal; lee antes el marco de <a href="uso-responsable.html" style="color:var(--sky)">uso responsable</a>.</p></div></header>
@@ -11,9 +11,9 @@
 <h3>Estafas</h3>
 <ul class="indice">
 <li><a href="#estafa-online">Estafa online</a><span class="tag ok">Disponible</span></li>
-<li><span>Estafa bancaria</span><span class="tag">En preparación</span></li>
-<li><span>Phishing</span><span class="tag">En preparación</span></li>
-<li><span>Hijo en apuros</span><span class="tag">En preparación</span></li>
+<li><a href="#estafa-bancaria">Estafa bancaria</a><span class="tag ok">Disponible</span></li>
+<li><a href="#phishing">Phishing</a><span class="tag ok">Disponible</span></li>
+<li><a href="#hijo-en-apuros">Hijo en apuros</a><span class="tag ok">Disponible</span></li>
 <li><span>Estafa del CEO</span><span class="tag">En preparación</span></li>
 <li><span>Compraventa y entradas</span><span class="tag">En preparación</span></li>
 <li><span>Falsa inversión (pig butchering)</span><span class="tag">En preparación</span></li>
@@ -88,8 +88,158 @@
 <div class="aviso"><b>Alcance:</b> este flujo ordena trabajo de fuentes abiertas; no garantiza resultados ni sustituye la vía legal. Documentar bien lo consultado y lo preservado es lo que hace útil el trabajo, salga o no salga el dato.</div>
 </div></div>
 
-<a class="volver" href="index.html">← Volver al portal</a>
 </div>
+
+<div class="card" id="phishing">
+<h2>Flujo 2 · Phishing</h2>
+<p>Mensaje que suplanta a un banco, una paquetería, una administración o un servicio conocido para que pulses un enlace e introduzcas credenciales o datos de pago. Aquí el activo es la infraestructura: el mensaje, el dominio y la página de destino duran poco, así que se preserva primero y se analiza sin exponerse.</p>
+<div class="paso"><div class="num">1</div><div>
+<h3>Preserva el mensaje y la URL sin hacer clic desde tu equipo principal</h3>
+<ul>
+<li>Guarda el mensaje completo: en correo, el archivo original con <b>cabeceras completas</b> para analizarlo con <a href="https://s3gad3.github.io/rastro-header/">RASTRO HEADER</a>; en SMS o mensajería, captura con remitente, fecha y hora visibles y exporta la conversación si la aplicación lo permite.</li>
+<li>Copia la URL como texto, sin abrirla. Si hay que ver la página de destino, hazlo en un entorno aislado y desechable, nunca desde tu equipo principal ni con tus sesiones abiertas; captura con <b>RASTRO CAPTURE</b> y guarda el informe con su huella hash.</li>
+<li>Anota cuándo llegó, a quién, por qué canal y si alguien introdujo datos: eso cambia la urgencia (cambio de contraseñas y aviso a la entidad antes que el análisis).</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">2</div><div>
+<h3>Inventaría los identificadores</h3>
+<p>Remitente (correo, número o nombre mostrado), dominio del enlace y dominio real si difiere, URL completa con sus parámetros, IP si la obtienes, asunto y textos característicos, marca suplantada. Pega dominio, correo y teléfono en el <a href="index.html">pivote del portal</a> para validar el tipo y ordenar las consultas; activa el modo «sin salir del navegador» si quieres trabajar solo con herramientas propias.</p>
+</div></div>
+<div class="paso"><div class="num">3</div><div>
+<h3>Consulta en este orden</h3>
+<ol>
+<li><b>El mensaje.</b> Cabeceras con <a href="https://s3gad3.github.io/rastro-header/">RASTRO HEADER</a>: servidor de origen, SPF/DKIM/DMARC y si el remitente visible coincide con el real. Categoría <a href="index.html#correos-electronicos">Correos Electrónicos</a>.</li>
+<li><b>El dominio.</b> Con RASTRO DOMAIN y la categoría <a href="index.html#dominios-e-ips">Dominios e IPs</a>: fecha de registro, registrador, dominio parecido al legítimo (una letra cambiada, un guion, otra extensión), certificado TLS y su fecha de emisión. Registro y certificado de hace horas o días es el patrón clásico.</li>
+<li><b>El alojamiento.</b> IP y proveedor con RASTRO IP; otros dominios en la misma IP o con el mismo certificado pueden revelar la campaña completa. Documenta la página con <a href="https://s3gad3.github.io/rastro-web/">RASTRO WEB</a> y relaciónala con <a href="https://s3gad3.github.io/rastro-link/">RASTRO LINK</a> si aparecen más piezas.</li>
+<li><b>Lo ya conocido.</b> Busca el dominio y el remitente entre comillas en <a href="index.html#buscadores-y-plataformas">Buscadores y Plataformas</a>: campañas iguales suelen estar ya reportadas por otros.</li>
+<li><b>Reporte.</b> Comunica la URL a los canales de reporte de navegadores y buscadores (navegación segura), al registrador del dominio y al proveedor de alojamiento, y a la entidad suplantada si tiene canal de fraude. Reportar no sustituye preservar: hazlo después de capturar, porque el reporte puede tumbar la página.</li>
+</ol>
+<p>Apunta cada consulta con fecha, hora y resultado, también las negativas.</p>
+</div></div>
+<div class="paso"><div class="num">4</div><div>
+<h3>Lo que NO está en fuentes abiertas</h3>
+<ul>
+<li>Quién registró el dominio si usa privacidad o datos falsos, quién accedió a la página, ni qué víctimas introdujeron datos: eso lo tienen registrador, alojamiento y la entidad suplantada, y se obtiene por la vía legal prevista.</li>
+<li>El contenido de buzones o cuentas ajenas, ni la identidad tras una IP.</li>
+<li>Si introdujiste credenciales, la prioridad no es investigar: cambia la contraseña desde el sitio oficial tecleado a mano, activa el segundo factor y avisa a la entidad. El análisis va después.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">5</div><div>
+<h3>Errores típicos</h3>
+<ul>
+<li><b>Hacer clic «para ver qué pasa»</b> desde tu equipo o tu móvil personal: entregas tu IP, tu huella de navegador y a veces tu sesión.</li>
+<li><b>Reenviar el mensaje sin cabeceras</b>: se pierde el origen real y queda solo el remitente falsificado.</li>
+<li><b>Reportar antes de preservar</b>: la página cae y con ella la evidencia.</li>
+<li><b>Dar por bueno el dominio porque «se parece»</b>: compáralo carácter a carácter con el oficial.</li>
+<li><b>Pegar la URL en cualquier analizador externo</b> sin mirar sus etiquetas en el catálogo: algunos avisan al destino o comparten el dato.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">6</div><div>
+<h3>Cierre: el informe</h3>
+<p>Resumen del mensaje y la marca suplantada, cronología, identificadores verificados (remitente real, dominio, IP, certificado), consultas con fecha y resultado, preservaciones con hash, reportes realizados y a quién, y qué queda para la vía legal. Cita herramienta y versión empleadas.</p>
+<div class="aviso"><b>Alcance:</b> este flujo ordena trabajo de fuentes abiertas; no garantiza la caída del sitio ni la identificación del autor.</div>
+</div></div>
+</div>
+
+<div class="card" id="estafa-bancaria">
+<h2>Flujo 3 · Estafa bancaria</h2>
+<p>Llamada o mensaje que suplanta a tu banco —«movimiento sospechoso», «cuenta bloqueada»— para que compartas códigos de un solo uso (OTP), instales una aplicación de acceso remoto o muevas el dinero a una «cuenta segura». El tiempo manda: primero se corta el daño y se avisa al banco; el análisis OSINT va después.</p>
+<div class="paso"><div class="num">1</div><div>
+<h3>Preserva y corta el daño</h3>
+<ul>
+<li>Anota y conserva el <b>número o remitente</b> exacto, la hora de cada llamada o mensaje y su duración; captura la pantalla de llamada y guarda los SMS o mensajes sin borrarlos. Si hubo correo, conserva el original con cabeceras para <a href="https://s3gad3.github.io/rastro-header/">RASTRO HEADER</a>.</li>
+<li>Reconstruye la <b>cronología</b>: qué te dijeron, qué datos diste, qué códigos compartiste, qué operaciones se hicieron y a qué cuenta destino.</li>
+<li>Si instalaste acceso remoto o diste credenciales, desconecta el equipo de la red, cambia contraseñas desde otro dispositivo y avisa al banco por el número oficial de tu tarjeta o su web tecleada a mano, nunca por el número que te llamó.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">2</div><div>
+<h3>Inventaría los identificadores</h3>
+<p>Número llamante o remitente, IBAN destino, importes y referencias de las operaciones, nombre que dijeron ser, enlaces o aplicaciones que te hicieron instalar. Valida el IBAN y el teléfono en el <a href="index.html">pivote del portal</a> antes de consultar: un dígito mal copiado lleva a investigar la cuenta equivocada.</p>
+</div></div>
+<div class="paso"><div class="num">3</div><div>
+<h3>Consulta en este orden</h3>
+<ol>
+<li><b>El banco, primero y por canal oficial.</b> Pide el bloqueo de la operativa afectada y la <b>retrocesión o devolución</b> de las transferencias no autorizadas cuanto antes: en transferencias inmediatas el margen es de minutos y <b>nadie puede prometerte recuperarlo</b>. Pide por escrito el resultado de la reclamación y los datos de la operación que puedan darte.</li>
+<li><b>El dinero.</b> IBAN destino en <a href="https://s3gad3.github.io/rastro-finint/">RASTRO FININT</a> (validación local, entidad y país) y categoría <a href="index.html#investigacion-financiera-finint">Investigación Financiera</a>. No pegues el IBAN completo en validadores externos sin necesidad.</li>
+<li><b>El contacto.</b> Número en <a href="https://s3gad3.github.io/rastro-phone/">RASTRO PHONE</a> y categoría <a href="index.html#telefonos">Teléfonos</a>: operadora, país, si es numeración móvil o especial, y si otros lo han reportado como fraude. Recuerda que el número mostrado puede estar falsificado.</li>
+<li><b>Lo ya publicado.</b> Busca el número y el IBAN parcial entre comillas en <a href="index.html#buscadores-y-plataformas">Buscadores y Plataformas</a>: la misma cuenta mula y el mismo guion suelen repetirse con más víctimas.</li>
+<li><b>Denuncia.</b> Con cronología, justificantes y respuesta del banco, la vía formal es la denuncia; tu paquete de fuentes abiertas es el anexo que la hace útil.</li>
+</ol>
+</div></div>
+<div class="paso"><div class="num">4</div><div>
+<h3>Lo que NO está en fuentes abiertas</h3>
+<ul>
+<li>La identidad del titular de la cuenta destino ni de la línea llamante: la tienen banco y operadora y solo se obtiene por la vía legal prevista.</li>
+<li>Si el dinero sigue en la cuenta destino o ya salió, ni los movimientos de esa cuenta.</li>
+<li>La retrocesión garantizada: depende de tiempos, tipo de operación y de que el fondo siga disponible. Quien te prometa recuperarlo por un pago previo es la segunda estafa.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">5</div><div>
+<h3>Errores típicos</h3>
+<ul>
+<li><b>Compartir códigos OTP</b> o claves «para cancelar la operación»: ningún banco los pide por teléfono o mensaje.</li>
+<li><b>Instalar acceso remoto</b> o aplicaciones fuera de las tiendas oficiales a petición del llamante.</li>
+<li><b>Llamar al número del mensaje</b> para «verificar»: verificas con el estafador. Usa el número oficial de tu tarjeta.</li>
+<li><b>Borrar llamadas y mensajes</b> por vergüenza o prisa: son la evidencia principal.</li>
+<li><b>Tardar en avisar al banco</b> por terminar de «investigar»: cada minuto cuenta para la retrocesión.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">6</div><div>
+<h3>Cierre: el informe</h3>
+<p>Cronología minuto a minuto, identificadores verificados, operaciones y respuesta del banco por escrito, consultas OSINT con fecha y resultado, preservaciones con hash y qué queda para la vía legal. Declara qué datos compartiste: ocultarlo perjudica la reclamación y la investigación.</p>
+<div class="aviso"><b>Alcance:</b> este flujo ordena la respuesta y el trabajo de fuentes abiertas; no garantiza la recuperación del dinero.</div>
+</div></div>
+</div>
+
+<div class="card" id="hijo-en-apuros">
+<h2>Flujo 4 · Hijo en apuros</h2>
+<p>Mensaje de WhatsApp desde un número desconocido: «Mamá, soy yo, se me rompió el móvil, este es mi número nuevo, necesito que pagues esto ya». La urgencia es el arma. El flujo es corto: verificar por otro canal antes de pagar, y preservar por si ya se pagó.</p>
+<div class="paso"><div class="num">1</div><div>
+<h3>Preserva el número y la conversación</h3>
+<ul>
+<li>No borres el chat: captura la conversación completa con el <b>número visible</b>, la foto de perfil y las horas; exporta el chat si la aplicación lo permite y conserva los justificantes de cualquier pago.</li>
+<li>Anota la cronología: primer mensaje, qué pidieron, importes, cuenta destino y qué respondiste.</li>
+<li>Guarda la foto de perfil tal cual, sin reenviarla por aplicaciones que la compriman.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">2</div><div>
+<h3>Inventaría los identificadores</h3>
+<p>Número nuevo, nombre y foto que usan, IBAN o enlace de pago, textos característicos y la historia que cuentan (móvil roto, deuda, multa). Valida teléfono e IBAN en el <a href="index.html">pivote del portal</a> antes de consultar.</p>
+</div></div>
+<div class="paso"><div class="num">3</div><div>
+<h3>Consulta en este orden</h3>
+<ol>
+<li><b>Verificación por canal alternativo, antes de pagar.</b> Llama al número de siempre de tu hijo o familiar, o contacta por otra vía conocida. Una pregunta que solo él sepa ayuda, pero la llamada al número habitual es la prueba. Si no contesta, espera: la prisa es del estafador, no tuya.</li>
+<li><b>El número.</b> En <a href="https://s3gad3.github.io/rastro-phone/">RASTRO PHONE</a> y categoría <a href="index.html#telefonos">Teléfonos</a>: país, operadora y si otros lo han reportado. Un prefijo extranjero o una línea recién activada son señales, no pruebas.</li>
+<li><b>La foto.</b> Búsqueda inversa en <a href="https://s3gad3.github.io/rastro-image/">RASTRO IMAGE</a> y categoría <a href="index.html#imagenes-imint">Imágenes · IMINT</a>: suelen reutilizar fotos públicas de redes sociales.</li>
+<li><b>Los patrones de texto.</b> Busca frases exactas del mensaje entre comillas en <a href="index.html#buscadores-y-plataformas">Buscadores y Plataformas</a>: el guion se repite casi literal entre víctimas.</li>
+<li><b>El dinero, si pagaste.</b> IBAN destino en <a href="https://s3gad3.github.io/rastro-finint/">RASTRO FININT</a> y aviso inmediato a tu banco para intentar la retrocesión, sin que nadie pueda prometértela; después, denuncia con el paquete preservado.</li>
+</ol>
+</div></div>
+<div class="paso"><div class="num">4</div><div>
+<h3>Lo que NO está en fuentes abiertas</h3>
+<ul>
+<li>Quién está detrás del número ni del IBAN destino (cuenta mula frecuente): operadora y banco lo tienen y se obtiene por la vía legal prevista.</li>
+<li>La localización del terminal ni el contenido de otras conversaciones.</li>
+<li>La recuperación garantizada del pago: depende del tiempo transcurrido y de que el fondo siga en destino.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">5</div><div>
+<h3>Errores típicos</h3>
+<ul>
+<li><b>Pagar por la urgencia</b> sin llamar al número de siempre: es exactamente lo que busca el guion.</li>
+<li><b>Seguir la conversación «para pillarles»</b> tras preservar: les das información sobre tu familia y tus horarios.</li>
+<li><b>Borrar el chat</b> al darte cuenta: pierdes número, foto y cronología.</li>
+<li><b>Publicar el número en redes</b> para «avisar»: puede ser de un tercero suplantado; el aviso útil es a tu entorno y la denuncia.</li>
+</ul>
+</div></div>
+<div class="paso"><div class="num">6</div><div>
+<h3>Cierre: el informe</h3>
+<p>Cronología, número y foto preservados, verificación realizada, pago si lo hubo y respuesta del banco, consultas con fecha y resultado, y qué queda para la vía legal. Comparte el guion con tu familia: la siguiente víctima suele ser del mismo entorno.</p>
+<div class="aviso"><b>Alcance:</b> este flujo ordena la verificación y el trabajo de fuentes abiertas; no garantiza la recuperación del dinero.</div>
+</div></div>
+</div>
+<div class="card"><a class="volver" href="index.html">← Volver al portal</a></div>
 </main>
 <footer>Mantenido por <a href="https://github.com/S3GAD3">S3GAD3</a> · <a href="uso-responsable.html">Uso responsable</a> · <a href="instalacion.html">Instalación de extensiones</a><div>Última actualización: diciembre de 2026</div></footer>
 </body></html>
